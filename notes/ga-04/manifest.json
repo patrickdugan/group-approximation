@@ -1,0 +1,2009 @@
+{
+  "source_commit": "1e0ab655a1baa0fe63b63b39c1c8af906b737960",
+  "source_blobs": [
+    {
+      "path": "notes/ga-02/p13-manifest.json",
+      "sha": "92e71371d1c0689a14210751a37dba50fe8bc4aa"
+    },
+    {
+      "path": "notes/ga-03/manifest.json",
+      "sha": "54298aa99a6cda738f0d71a8170cd7ee5d6ca70b"
+    },
+    {
+      "path": "GroupApproximation/Sofic/LiteralNonMFPresentation.lean",
+      "sha": "154f4c1f642fce52ebbf29aade85e543f688a9db"
+    },
+    {
+      "path": "GroupApproximation/Sofic/LiteralBaseP13RotationQuotient.lean",
+      "sha": "2567d0a11a1e882a1a1e64e2075a80599b906a6e"
+    }
+  ],
+  "results": {
+    "status": "PASS_EXACT_WEIGHTED_FILTER_BUDGETS",
+    "source_contracts": 15,
+    "covariance": {
+      "actions": [
+        {
+          "shear": "12",
+          "sign": 1,
+          "translation": 1,
+          "word": "YxzYX",
+          "expanded": "yyxzyyxx",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            5,
+            5,
+            9
+          ],
+          "conjugationCost": 28,
+          "swaps": 40,
+          "peak": 15,
+          "canonical": [
+            1
+          ],
+          "cost": 74,
+          "orderedCost": 74
+        },
+        {
+          "shear": "12",
+          "sign": 1,
+          "translation": -1,
+          "word": "YxzYX",
+          "expanded": "yyxzyyxx",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            5,
+            5,
+            9
+          ],
+          "conjugationCost": 28,
+          "swaps": 34,
+          "peak": 15,
+          "canonical": [
+            -1
+          ],
+          "cost": 68,
+          "orderedCost": 68
+        },
+        {
+          "shear": "12",
+          "sign": 1,
+          "translation": 2,
+          "word": "YxzYX",
+          "expanded": "yyxzyyxx",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            5
+          ],
+          "conjugationCost": 19,
+          "swaps": 6,
+          "peak": 8,
+          "canonical": [
+            1,
+            2
+          ],
+          "cost": 31,
+          "orderedCost": 31
+        },
+        {
+          "shear": "12",
+          "sign": 1,
+          "translation": -2,
+          "word": "YxzYX",
+          "expanded": "yyxzyyxx",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            5
+          ],
+          "conjugationCost": 19,
+          "swaps": 15,
+          "peak": 8,
+          "canonical": [
+            -1,
+            -2
+          ],
+          "cost": 40,
+          "orderedCost": 40
+        },
+        {
+          "shear": "12",
+          "sign": 1,
+          "translation": 3,
+          "word": "YxzYX",
+          "expanded": "yyxzyyxx",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 12,
+          "swaps": 1,
+          "peak": 5,
+          "canonical": [
+            3
+          ],
+          "cost": 19,
+          "orderedCost": 19
+        },
+        {
+          "shear": "12",
+          "sign": 1,
+          "translation": -3,
+          "word": "YxzYX",
+          "expanded": "yyxzyyxx",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 12,
+          "swaps": 7,
+          "peak": 5,
+          "canonical": [
+            -3
+          ],
+          "cost": 25,
+          "orderedCost": 25
+        },
+        {
+          "shear": "12",
+          "sign": -1,
+          "translation": 1,
+          "word": "xyZXy",
+          "expanded": "xyzxxy",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "conjugationCost": 9,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            1
+          ],
+          "cost": 14,
+          "orderedCost": 14
+        },
+        {
+          "shear": "12",
+          "sign": -1,
+          "translation": -1,
+          "word": "xyZXy",
+          "expanded": "xyzxxy",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "conjugationCost": 9,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            -1
+          ],
+          "cost": 14,
+          "orderedCost": 14
+        },
+        {
+          "shear": "12",
+          "sign": -1,
+          "translation": 2,
+          "word": "xyZXy",
+          "expanded": "xyzxxy",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            6
+          ],
+          "conjugationCost": 16,
+          "swaps": 5,
+          "peak": 6,
+          "canonical": [
+            -1,
+            2
+          ],
+          "cost": 25,
+          "orderedCost": 25
+        },
+        {
+          "shear": "12",
+          "sign": -1,
+          "translation": -2,
+          "word": "xyZXy",
+          "expanded": "xyzxxy",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            6
+          ],
+          "conjugationCost": 16,
+          "swaps": 6,
+          "peak": 6,
+          "canonical": [
+            1,
+            -2
+          ],
+          "cost": 26,
+          "orderedCost": 26
+        },
+        {
+          "shear": "12",
+          "sign": -1,
+          "translation": 3,
+          "word": "xyZXy",
+          "expanded": "xyzxxy",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "conjugationCost": 9,
+          "swaps": 0,
+          "peak": 2,
+          "canonical": [
+            3
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "12",
+          "sign": -1,
+          "translation": -3,
+          "word": "xyZXy",
+          "expanded": "xyzxxy",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "conjugationCost": 9,
+          "swaps": 0,
+          "peak": 2,
+          "canonical": [
+            -3
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "13",
+          "sign": 1,
+          "translation": 1,
+          "word": "xzYXY",
+          "expanded": "xzyyxxyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            4,
+            5
+          ],
+          "conjugationCost": 16,
+          "swaps": 4,
+          "peak": 5,
+          "canonical": [
+            1
+          ],
+          "cost": 26,
+          "orderedCost": 26
+        },
+        {
+          "shear": "13",
+          "sign": 1,
+          "translation": -1,
+          "word": "xzYXY",
+          "expanded": "xzyyxxyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            4,
+            5
+          ],
+          "conjugationCost": 16,
+          "swaps": 4,
+          "peak": 5,
+          "canonical": [
+            -1
+          ],
+          "cost": 26,
+          "orderedCost": 26
+        },
+        {
+          "shear": "13",
+          "sign": 1,
+          "translation": 2,
+          "word": "xzYXY",
+          "expanded": "xzyyxxyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            4,
+            4,
+            4,
+            5,
+            9,
+            9
+          ],
+          "conjugationCost": 38,
+          "swaps": 16,
+          "peak": 9,
+          "canonical": [
+            2
+          ],
+          "cost": 60,
+          "orderedCost": 60
+        },
+        {
+          "shear": "13",
+          "sign": 1,
+          "translation": -2,
+          "word": "xzYXY",
+          "expanded": "xzyyxxyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            4,
+            4,
+            4,
+            5,
+            9,
+            9
+          ],
+          "conjugationCost": 38,
+          "swaps": 10,
+          "peak": 9,
+          "canonical": [
+            -2
+          ],
+          "cost": 54,
+          "orderedCost": 54
+        },
+        {
+          "shear": "13",
+          "sign": 1,
+          "translation": 3,
+          "word": "xzYXY",
+          "expanded": "xzyyxxyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            6,
+            8
+          ],
+          "conjugationCost": 29,
+          "swaps": 9,
+          "peak": 8,
+          "canonical": [
+            1,
+            3
+          ],
+          "cost": 44,
+          "orderedCost": 44
+        },
+        {
+          "shear": "13",
+          "sign": 1,
+          "translation": -3,
+          "word": "xzYXY",
+          "expanded": "xzyyxxyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            6,
+            8
+          ],
+          "conjugationCost": 29,
+          "swaps": 10,
+          "peak": 8,
+          "canonical": [
+            -1,
+            -3
+          ],
+          "cost": 45,
+          "orderedCost": 45
+        },
+        {
+          "shear": "13",
+          "sign": -1,
+          "translation": 1,
+          "word": "yxyZX",
+          "expanded": "yxyzxx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "conjugationCost": 11,
+          "swaps": 3,
+          "peak": 5,
+          "canonical": [
+            1
+          ],
+          "cost": 18,
+          "orderedCost": 18
+        },
+        {
+          "shear": "13",
+          "sign": -1,
+          "translation": -1,
+          "word": "yxyZX",
+          "expanded": "yxyzxx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "conjugationCost": 11,
+          "swaps": 3,
+          "peak": 5,
+          "canonical": [
+            -1
+          ],
+          "cost": 18,
+          "orderedCost": 18
+        },
+        {
+          "shear": "13",
+          "sign": -1,
+          "translation": 2,
+          "word": "yxyZX",
+          "expanded": "yxyzxx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "conjugationCost": 8,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            2
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "13",
+          "sign": -1,
+          "translation": -2,
+          "word": "yxyZX",
+          "expanded": "yxyzxx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "conjugationCost": 8,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            -2
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "13",
+          "sign": -1,
+          "translation": 3,
+          "word": "yxyZX",
+          "expanded": "yxyzxx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            4
+          ],
+          "conjugationCost": 13,
+          "swaps": 6,
+          "peak": 6,
+          "canonical": [
+            -1,
+            3
+          ],
+          "cost": 23,
+          "orderedCost": 23
+        },
+        {
+          "shear": "13",
+          "sign": -1,
+          "translation": -3,
+          "word": "yxyZX",
+          "expanded": "yxyzxx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            4
+          ],
+          "conjugationCost": 13,
+          "swaps": 5,
+          "peak": 6,
+          "canonical": [
+            1,
+            -3
+          ],
+          "cost": 22,
+          "orderedCost": 22
+        },
+        {
+          "shear": "21",
+          "sign": 1,
+          "translation": 1,
+          "word": "Yxyxz",
+          "expanded": "yyxyxz",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            2,
+            2,
+            3,
+            3,
+            5
+          ],
+          "conjugationCost": 16,
+          "swaps": 11,
+          "peak": 8,
+          "canonical": [
+            1,
+            2
+          ],
+          "cost": 29,
+          "orderedCost": 30
+        },
+        {
+          "shear": "21",
+          "sign": 1,
+          "translation": -1,
+          "word": "Yxyxz",
+          "expanded": "yyxyxz",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            2,
+            2,
+            3,
+            3,
+            5
+          ],
+          "conjugationCost": 16,
+          "swaps": 10,
+          "peak": 8,
+          "canonical": [
+            -1,
+            -2
+          ],
+          "cost": 28,
+          "orderedCost": 28
+        },
+        {
+          "shear": "21",
+          "sign": 1,
+          "translation": 2,
+          "word": "Yxyxz",
+          "expanded": "yyxyxz",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            2,
+            2,
+            4,
+            4,
+            6
+          ],
+          "conjugationCost": 19,
+          "swaps": 13,
+          "peak": 9,
+          "canonical": [
+            2
+          ],
+          "cost": 34,
+          "orderedCost": 34
+        },
+        {
+          "shear": "21",
+          "sign": 1,
+          "translation": -2,
+          "word": "Yxyxz",
+          "expanded": "yyxyxz",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            2,
+            2,
+            4,
+            4,
+            6
+          ],
+          "conjugationCost": 19,
+          "swaps": 13,
+          "peak": 9,
+          "canonical": [
+            -2
+          ],
+          "cost": 34,
+          "orderedCost": 34
+        },
+        {
+          "shear": "21",
+          "sign": 1,
+          "translation": 3,
+          "word": "Yxyxz",
+          "expanded": "yyxyxz",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 10,
+          "swaps": 4,
+          "peak": 5,
+          "canonical": [
+            3
+          ],
+          "cost": 16,
+          "orderedCost": 16
+        },
+        {
+          "shear": "21",
+          "sign": 1,
+          "translation": -3,
+          "word": "Yxyxz",
+          "expanded": "yyxyxz",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 10,
+          "swaps": 4,
+          "peak": 5,
+          "canonical": [
+            -3
+          ],
+          "cost": 16,
+          "orderedCost": 16
+        },
+        {
+          "shear": "21",
+          "sign": -1,
+          "translation": 1,
+          "word": "ZXYXy",
+          "expanded": "zxxyyxxy",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            4,
+            4,
+            4
+          ],
+          "conjugationCost": 18,
+          "swaps": 4,
+          "peak": 4,
+          "canonical": [
+            1,
+            -2
+          ],
+          "cost": 30,
+          "orderedCost": 31
+        },
+        {
+          "shear": "21",
+          "sign": -1,
+          "translation": -1,
+          "word": "ZXYXy",
+          "expanded": "zxxyyxxy",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            4,
+            4,
+            4
+          ],
+          "conjugationCost": 18,
+          "swaps": 1,
+          "peak": 4,
+          "canonical": [
+            -1,
+            2
+          ],
+          "cost": 27,
+          "orderedCost": 27
+        },
+        {
+          "shear": "21",
+          "sign": -1,
+          "translation": 2,
+          "word": "ZXYXy",
+          "expanded": "zxxyyxxy",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2
+          ],
+          "conjugationCost": 14,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            2
+          ],
+          "cost": 23,
+          "orderedCost": 23
+        },
+        {
+          "shear": "21",
+          "sign": -1,
+          "translation": -2,
+          "word": "ZXYXy",
+          "expanded": "zxxyyxxy",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2
+          ],
+          "conjugationCost": 14,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            -2
+          ],
+          "cost": 23,
+          "orderedCost": 23
+        },
+        {
+          "shear": "21",
+          "sign": -1,
+          "translation": 3,
+          "word": "ZXYXy",
+          "expanded": "zxxyyxxy",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            4,
+            7,
+            7,
+            7
+          ],
+          "conjugationCost": 32,
+          "swaps": 12,
+          "peak": 7,
+          "canonical": [
+            3
+          ],
+          "cost": 52,
+          "orderedCost": 52
+        },
+        {
+          "shear": "21",
+          "sign": -1,
+          "translation": -3,
+          "word": "ZXYXy",
+          "expanded": "zxxyyxxy",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            2,
+            2,
+            2,
+            4,
+            7,
+            7,
+            7
+          ],
+          "conjugationCost": 32,
+          "swaps": 4,
+          "peak": 7,
+          "canonical": [
+            -3
+          ],
+          "cost": 44,
+          "orderedCost": 44
+        },
+        {
+          "shear": "23",
+          "sign": 1,
+          "translation": 1,
+          "word": "XYxzY",
+          "expanded": "xxyyxzyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            5,
+            5
+          ],
+          "conjugationCost": 20,
+          "swaps": 5,
+          "peak": 5,
+          "canonical": [
+            1
+          ],
+          "cost": 31,
+          "orderedCost": 31
+        },
+        {
+          "shear": "23",
+          "sign": 1,
+          "translation": -1,
+          "word": "XYxzY",
+          "expanded": "xxyyxzyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            5,
+            5
+          ],
+          "conjugationCost": 20,
+          "swaps": 3,
+          "peak": 5,
+          "canonical": [
+            -1
+          ],
+          "cost": 29,
+          "orderedCost": 29
+        },
+        {
+          "shear": "23",
+          "sign": 1,
+          "translation": 2,
+          "word": "XYxzY",
+          "expanded": "xxyyxzyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            4,
+            5,
+            5,
+            9,
+            15,
+            15
+          ],
+          "conjugationCost": 56,
+          "swaps": 40,
+          "peak": 15,
+          "canonical": [
+            2
+          ],
+          "cost": 102,
+          "orderedCost": 102
+        },
+        {
+          "shear": "23",
+          "sign": 1,
+          "translation": -2,
+          "word": "XYxzY",
+          "expanded": "xxyyxzyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            4,
+            5,
+            5,
+            9,
+            15,
+            15
+          ],
+          "conjugationCost": 56,
+          "swaps": 34,
+          "peak": 15,
+          "canonical": [
+            -2
+          ],
+          "cost": 96,
+          "orderedCost": 96
+        },
+        {
+          "shear": "23",
+          "sign": 1,
+          "translation": 3,
+          "word": "XYxzY",
+          "expanded": "xxyyxzyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            5,
+            8,
+            8
+          ],
+          "conjugationCost": 33,
+          "swaps": 10,
+          "peak": 8,
+          "canonical": [
+            2,
+            3
+          ],
+          "cost": 49,
+          "orderedCost": 49
+        },
+        {
+          "shear": "23",
+          "sign": 1,
+          "translation": -3,
+          "word": "XYxzY",
+          "expanded": "xxyyxzyy",
+          "inverseReplacements": 3,
+          "lengths": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            5,
+            8,
+            8
+          ],
+          "conjugationCost": 33,
+          "swaps": 11,
+          "peak": 8,
+          "canonical": [
+            -2,
+            -3
+          ],
+          "cost": 50,
+          "orderedCost": 50
+        },
+        {
+          "shear": "23",
+          "sign": -1,
+          "translation": 1,
+          "word": "yZXyx",
+          "expanded": "yzxxyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          "conjugationCost": 9,
+          "swaps": 0,
+          "peak": 2,
+          "canonical": [
+            1
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "23",
+          "sign": -1,
+          "translation": -1,
+          "word": "yZXyx",
+          "expanded": "yzxxyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          "conjugationCost": 9,
+          "swaps": 0,
+          "peak": 2,
+          "canonical": [
+            -1
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "23",
+          "sign": -1,
+          "translation": 2,
+          "word": "yZXyx",
+          "expanded": "yzxxyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "conjugationCost": 7,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            2
+          ],
+          "cost": 12,
+          "orderedCost": 12
+        },
+        {
+          "shear": "23",
+          "sign": -1,
+          "translation": -2,
+          "word": "yZXyx",
+          "expanded": "yzxxyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "conjugationCost": 7,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            -2
+          ],
+          "cost": 12,
+          "orderedCost": 12
+        },
+        {
+          "shear": "23",
+          "sign": -1,
+          "translation": 3,
+          "word": "yZXyx",
+          "expanded": "yzxxyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 11,
+          "swaps": 5,
+          "peak": 6,
+          "canonical": [
+            -2,
+            3
+          ],
+          "cost": 20,
+          "orderedCost": 20
+        },
+        {
+          "shear": "23",
+          "sign": -1,
+          "translation": -3,
+          "word": "yZXyx",
+          "expanded": "yzxxyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 11,
+          "swaps": 6,
+          "peak": 6,
+          "canonical": [
+            2,
+            -3
+          ],
+          "cost": 21,
+          "orderedCost": 21
+        },
+        {
+          "shear": "31",
+          "sign": 1,
+          "translation": 1,
+          "word": "xYxzYx",
+          "expanded": "xyyxzyyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            5,
+            8
+          ],
+          "conjugationCost": 26,
+          "swaps": 15,
+          "peak": 8,
+          "canonical": [
+            1,
+            3
+          ],
+          "cost": 45,
+          "orderedCost": 46
+        },
+        {
+          "shear": "31",
+          "sign": 1,
+          "translation": -1,
+          "word": "xYxzYx",
+          "expanded": "xyyxzyyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            5,
+            8
+          ],
+          "conjugationCost": 26,
+          "swaps": 6,
+          "peak": 8,
+          "canonical": [
+            -1,
+            -3
+          ],
+          "cost": 36,
+          "orderedCost": 36
+        },
+        {
+          "shear": "31",
+          "sign": 1,
+          "translation": 2,
+          "word": "xYxzYx",
+          "expanded": "xyyxzyyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            5
+          ],
+          "conjugationCost": 16,
+          "swaps": 5,
+          "peak": 5,
+          "canonical": [
+            2
+          ],
+          "cost": 25,
+          "orderedCost": 25
+        },
+        {
+          "shear": "31",
+          "sign": 1,
+          "translation": -2,
+          "word": "xYxzYx",
+          "expanded": "xyyxzyyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            5
+          ],
+          "conjugationCost": 16,
+          "swaps": 3,
+          "peak": 5,
+          "canonical": [
+            -2
+          ],
+          "cost": 23,
+          "orderedCost": 23
+        },
+        {
+          "shear": "31",
+          "sign": 1,
+          "translation": 3,
+          "word": "xYxzYx",
+          "expanded": "xyyxzyyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            4,
+            5,
+            5,
+            9,
+            15
+          ],
+          "conjugationCost": 42,
+          "swaps": 32,
+          "peak": 15,
+          "canonical": [
+            3
+          ],
+          "cost": 78,
+          "orderedCost": 78
+        },
+        {
+          "shear": "31",
+          "sign": 1,
+          "translation": -3,
+          "word": "xYxzYx",
+          "expanded": "xyyxzyyx",
+          "inverseReplacements": 2,
+          "lengths": [
+            1,
+            1,
+            2,
+            4,
+            5,
+            5,
+            9,
+            15
+          ],
+          "conjugationCost": 42,
+          "swaps": 42,
+          "peak": 15,
+          "canonical": [
+            -3
+          ],
+          "cost": 88,
+          "orderedCost": 88
+        },
+        {
+          "shear": "31",
+          "sign": -1,
+          "translation": 1,
+          "word": "XyZXyX",
+          "expanded": "xxyzxxyxx",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            6,
+            6
+          ],
+          "conjugationCost": 24,
+          "swaps": 6,
+          "peak": 6,
+          "canonical": [
+            1,
+            -3
+          ],
+          "cost": 38,
+          "orderedCost": 39
+        },
+        {
+          "shear": "31",
+          "sign": -1,
+          "translation": -1,
+          "word": "XyZXyX",
+          "expanded": "xxyzxxyxx",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            6,
+            6
+          ],
+          "conjugationCost": 24,
+          "swaps": 5,
+          "peak": 6,
+          "canonical": [
+            -1,
+            3
+          ],
+          "cost": 37,
+          "orderedCost": 37
+        },
+        {
+          "shear": "31",
+          "sign": -1,
+          "translation": 2,
+          "word": "XyZXyX",
+          "expanded": "xxyzxxyxx",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "conjugationCost": 12,
+          "swaps": 0,
+          "peak": 2,
+          "canonical": [
+            2
+          ],
+          "cost": 20,
+          "orderedCost": 20
+        },
+        {
+          "shear": "31",
+          "sign": -1,
+          "translation": -2,
+          "word": "XyZXyX",
+          "expanded": "xxyzxxyxx",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "conjugationCost": 12,
+          "swaps": 0,
+          "peak": 2,
+          "canonical": [
+            -2
+          ],
+          "cost": 20,
+          "orderedCost": 20
+        },
+        {
+          "shear": "31",
+          "sign": -1,
+          "translation": 3,
+          "word": "XyZXyX",
+          "expanded": "xxyzxxyxx",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "conjugationCost": 14,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            3
+          ],
+          "cost": 23,
+          "orderedCost": 23
+        },
+        {
+          "shear": "31",
+          "sign": -1,
+          "translation": -3,
+          "word": "XyZXyX",
+          "expanded": "xxyzxxyxx",
+          "inverseReplacements": 4,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "conjugationCost": 14,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            -3
+          ],
+          "cost": 23,
+          "orderedCost": 23
+        },
+        {
+          "shear": "32",
+          "sign": 1,
+          "translation": 1,
+          "word": "XzYXYX",
+          "expanded": "xxzyyxxyyxx",
+          "inverseReplacements": 5,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            4,
+            4,
+            5,
+            9,
+            9,
+            9
+          ],
+          "conjugationCost": 49,
+          "swaps": 8,
+          "peak": 9,
+          "canonical": [
+            1
+          ],
+          "cost": 67,
+          "orderedCost": 67
+        },
+        {
+          "shear": "32",
+          "sign": 1,
+          "translation": -1,
+          "word": "XzYXYX",
+          "expanded": "xxzyyxxyyxx",
+          "inverseReplacements": 5,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            4,
+            4,
+            5,
+            9,
+            9,
+            9
+          ],
+          "conjugationCost": 49,
+          "swaps": 18,
+          "peak": 9,
+          "canonical": [
+            -1
+          ],
+          "cost": 77,
+          "orderedCost": 77
+        },
+        {
+          "shear": "32",
+          "sign": 1,
+          "translation": 2,
+          "word": "XzYXYX",
+          "expanded": "xxzyyxxyyxx",
+          "inverseReplacements": 5,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            6,
+            8,
+            8
+          ],
+          "conjugationCost": 39,
+          "swaps": 10,
+          "peak": 8,
+          "canonical": [
+            2,
+            3
+          ],
+          "cost": 59,
+          "orderedCost": 60
+        },
+        {
+          "shear": "32",
+          "sign": 1,
+          "translation": -2,
+          "word": "XzYXYX",
+          "expanded": "xxzyyxxyyxx",
+          "inverseReplacements": 5,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            6,
+            8,
+            8
+          ],
+          "conjugationCost": 39,
+          "swaps": 9,
+          "peak": 8,
+          "canonical": [
+            -2,
+            -3
+          ],
+          "cost": 58,
+          "orderedCost": 58
+        },
+        {
+          "shear": "32",
+          "sign": 1,
+          "translation": 3,
+          "word": "XzYXYX",
+          "expanded": "xxzyyxxyyxx",
+          "inverseReplacements": 5,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            4,
+            5,
+            5
+          ],
+          "conjugationCost": 23,
+          "swaps": 2,
+          "peak": 5,
+          "canonical": [
+            3
+          ],
+          "cost": 35,
+          "orderedCost": 35
+        },
+        {
+          "shear": "32",
+          "sign": 1,
+          "translation": -3,
+          "word": "XzYXYX",
+          "expanded": "xxzyyxxyyxx",
+          "inverseReplacements": 5,
+          "lengths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            4,
+            5,
+            5
+          ],
+          "conjugationCost": 23,
+          "swaps": 6,
+          "peak": 5,
+          "canonical": [
+            -3
+          ],
+          "cost": 39,
+          "orderedCost": 39
+        },
+        {
+          "shear": "32",
+          "sign": -1,
+          "translation": 1,
+          "word": "xyxyZx",
+          "expanded": "xyxyzx",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 10,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            1
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "32",
+          "sign": -1,
+          "translation": -1,
+          "word": "xyxyZx",
+          "expanded": "xyxyzx",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "conjugationCost": 10,
+          "swaps": 1,
+          "peak": 3,
+          "canonical": [
+            -1
+          ],
+          "cost": 13,
+          "orderedCost": 13
+        },
+        {
+          "shear": "32",
+          "sign": -1,
+          "translation": 2,
+          "word": "xyxyZx",
+          "expanded": "xyxyzx",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            2,
+            4,
+            4,
+            6
+          ],
+          "conjugationCost": 18,
+          "swaps": 5,
+          "peak": 6,
+          "canonical": [
+            2,
+            -3
+          ],
+          "cost": 25,
+          "orderedCost": 26
+        },
+        {
+          "shear": "32",
+          "sign": -1,
+          "translation": -2,
+          "word": "xyxyZx",
+          "expanded": "xyxyzx",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            2,
+            4,
+            4,
+            6
+          ],
+          "conjugationCost": 18,
+          "swaps": 6,
+          "peak": 6,
+          "canonical": [
+            -2,
+            3
+          ],
+          "cost": 26,
+          "orderedCost": 26
+        },
+        {
+          "shear": "32",
+          "sign": -1,
+          "translation": 3,
+          "word": "xyxyZx",
+          "expanded": "xyxyzx",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            5
+          ],
+          "conjugationCost": 15,
+          "swaps": 3,
+          "peak": 5,
+          "canonical": [
+            3
+          ],
+          "cost": 20,
+          "orderedCost": 20
+        },
+        {
+          "shear": "32",
+          "sign": -1,
+          "translation": -3,
+          "word": "xyxyZx",
+          "expanded": "xyxyzx",
+          "inverseReplacements": 1,
+          "lengths": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            5
+          ],
+          "conjugationCost": 15,
+          "swaps": 3,
+          "peak": 5,
+          "canonical": [
+            -3
+          ],
+          "cost": 20,
+          "orderedCost": 20
+        }
+      ],
+      "maximum": 102,
+      "peak": 15,
+      "box": {
+        "e32Fixed": 35,
+        "e32Moved": 60,
+        "e12Fixed": 74,
+        "e12Moved": 31,
+        "e12Other": 19,
+        "e23Fixed": 102,
+        "e23Moved": 49,
+        "quadraticTwice": 253,
+        "linear": 140
+      }
+    },
+    "filter": {
+      "degree": 255,
+      "box_exponent": 538,
+      "box_slack_exponent": 16,
+      "denominator_floor": "120"
+    },
+    "weighted_rotation": 68719476736,
+    "base_defect_exponent": 1092,
+    "full_defect_exponent": 1101,
+    "affine_low_ceiling": "100/29241",
+    "affine_high_floor": "1/16",
+    "negative_corner_HS_upper": "199/100",
+    "tests": {
+      "signed shear cost bound": true,
+      "iterated covariance bound": true,
+      "quadratic finite box": true,
+      "P13 small defect": true,
+      "P13 gap margin": true,
+      "P13 spectral split": true,
+      "rotation low-band displacement": true,
+      "weighted rotation projection": true,
+      "box remainder": true,
+      "Chebyshev denominator": true,
+      "Chebyshev low-band deviation": true,
+      "filtered translation": true,
+      "weighted rotation displacement": true,
+      "tuple displacement": true,
+      "eigenvector pairing contradiction": true,
+      "weighted stable transport": true,
+      "corner relator inflation": true,
+      "adjoint inflation": true,
+      "negative-corner correction": true,
+      "marked commutator upper bound": true,
+      "negative-corner lower bound": true
+    },
+    "negative_controls": [
+      {
+        "name": "short filter",
+        "gate": "filtered translation"
+      },
+      {
+        "name": "smaller box",
+        "gate": "filtered translation"
+      },
+      {
+        "name": "larger defect",
+        "gate": "box remainder"
+      },
+      {
+        "name": "reversed shear",
+        "gate": "signed exponent action"
+      },
+      {
+        "name": "changed literal conjugation",
+        "gate": "source contract"
+      }
+    ],
+    "grid": {
+      "k": [
+        250,
+        260
+      ],
+      "n": [
+        530,
+        550
+      ],
+      "e": [
+        14,
+        20
+      ],
+      "passing_combinations": 30,
+      "best": [
+        {
+          "k": 255,
+          "n": 538,
+          "e": 16,
+          "exponent": 1101
+        },
+        {
+          "k": 256,
+          "n": 538,
+          "e": 16,
+          "exponent": 1101
+        },
+        {
+          "k": 255,
+          "n": 538,
+          "e": 17,
+          "exponent": 1102
+        },
+        {
+          "k": 256,
+          "n": 538,
+          "e": 17,
+          "exponent": 1102
+        },
+        {
+          "k": 255,
+          "n": 538,
+          "e": 18,
+          "exponent": 1103
+        }
+      ]
+    },
+    "previous_exponent": 14509,
+    "improvement_bits": 13408
+  },
+  "scope": "Conventional mathematical proof; new GA-04 Lean formalization not performed. GA-02 kernel pass recorded separately."
+}
