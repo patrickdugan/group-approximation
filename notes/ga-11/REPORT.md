@@ -46,3 +46,10 @@ The remaining work is to combine these local class bounds across the entire chec
     node notes/ga-11/export_primitives.js . /tmp/ga11
 
 The exact generator, all original-relator witnesses, primitive table, source-derived ledgers and receipt are committed. The branch-scoped workflow ga11-primitive.yml compiles the original presentation and checks the primitive and coefficient-flow proof files under the existing classical-axiom guard. No protected data or credentials are used.
+
+
+## First Lean qualification and correction
+
+Run 49391610979 built the actual upstream LiteralNonMFPresentation and elaborated the complete primitive bridge. All 88 concrete checks were accepted and all 18 explicit GA11.Primitive axiom reports were clean, including literal_table, primitive_bound, literal_primitive_bounds and literal_path_bound. The build nevertheless failed under warningAsError because Nat.mod_mod was redundantly listed in two simp calls. The corrected proof removes just those two arguments (commit 8d484367c1e4bbc27a9bd6271f34cf166e66202a); the proof's statements and certificate data are unchanged. Corrected full workflow 49392296189 also includes the new FlowBridge file. At this receipt it is still running. Full CI success is therefore not claimed. The initial axiom reports and exact failure classification are preserved in verification-manifest.json.
+
+The final GA-09 and GA-10 reports and generated artifact hash manifests were published separately on their research branches; GA-11 descends from the final GA-10 receipt commit.
