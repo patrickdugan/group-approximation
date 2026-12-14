@@ -55,9 +55,13 @@ private theorem list_cauchy (l : List ℝ) :
         simp
       · have hn : (0 : ℝ) < (l.length : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero h
         simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.cast_succ]
-        apply (mul_le_mul_left₀ hn).mp
         have hi := mul_le_mul_of_nonneg_left ih (show 0 ≤ (l.length : ℝ) + 1 by positivity)
-        nlinarith only [hi, sq_nonneg ((l.length : ℝ) * a - l.sum)]
+        have hp : (l.length : ℝ) * (a + l.sum) ^ 2 ≤
+            (l.length : ℝ) * ((l.length : ℝ) + 1) *
+              (a ^ 2 + (l.map fun x ↦ x ^ 2).sum) := by
+          nlinarith only [hi, sq_nonneg ((l.length : ℝ) * a - l.sum)]
+        apply (mul_le_mul_left₀ hn).mp
+        simpa only [mul_assoc] using hp
 
 /-- Squared displacement charged by word length times the sum of squared
 letter displacements. -/
@@ -72,7 +76,7 @@ theorem word_displacement_sq_le (U : I → E ≃ₗᵢ[ℝ] E) (w : List I) (x :
         ((w.map fun i ↦ ‖U i x - x‖).sum) ^ 2 :=
       (sq_le_sq₀ (norm_nonneg _) h0).2 ht
     _ ≤ (w.length : ℝ) * (w.map fun i ↦ ‖U i x - x‖ ^ 2).sum := by
-      simpa only [List.length_map, List.map_map, Function.comp_apply] using hc
+      simpa only [List.length_map, List.map_map, Function.comp_def] using hc
 
 theorem inverse_displacement (U : E ≃ₗᵢ[ℝ] E) (x : E) :
     ‖U.symm x - x‖ = ‖U x - x‖ := by
@@ -141,7 +145,7 @@ theorem equal_norm_inner_sub (x v : E) (hv : ‖v‖ = ‖x‖) :
   have h : ‖v - x‖ ^ 2 = ‖v‖ ^ 2 - inner ℝ x v - inner ℝ x v + ‖x‖ ^ 2 := by
     rw [← real_inner_self_eq_norm_sq (v - x)]
     simp only [inner_sub_left, inner_sub_right, real_inner_self_eq_norm_sq, hc]
-    <;> ring
+    ring
   rw [hv] at h
   rw [inner_sub_right, real_inner_self_eq_norm_sq]
   linarith
@@ -187,8 +191,8 @@ theorem residual_absorption (x : E) (v : I → E) (r : I → ℝ)
         Finset.sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_right (hbudget j) (he j)
       _ = 2 * L * (∑ j, energy j) := by rw [Finset.mul_sum]
   have ht := Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset I)) ↦ hterm i)
-  simp only [neg_div, Finset.sum_neg_distrib, Finset.sum_div] at ht
-  rw [hshift] at ht
+  simp only [neg_div, Finset.sum_neg_distrib] at ht
+  rw [← Finset.sum_div, hshift] at ht
   rw [inner_sum]
   simp only [inner_smul_right]
   linarith
