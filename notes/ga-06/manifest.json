@@ -1,0 +1,27 @@
+{
+  "parent_commit": "a1f4e994a333f9e87c6e30ea715c41c36bed0e9c",
+  "factor_blob": "dc238183638675b2909d5a90bda8c43db9a1428b",
+  "factor_sha256": "b3fed3aca65600a57d9db24c4a104e32b4d8625a3f89f780e58278413d147a3c",
+  "local_code_blobs": {
+    "optimal": "95fa32ce13c41ed5c39f5f2d0716bb95f12a4ed9",
+    "transport": "693ae7b30252eec063d285349fdea1c79310571d",
+    "bounds": "a21015d03506fe4a48e5484c3ee2a67f19b5091a",
+    "test_algorithms": "8bee0880bef487c0e118317f2dbfeaa204beb0d1"
+  },
+  "local_receipts": {
+    "transport": "8dccc4538147b01e1e9223289ea0ce11f8f83880",
+    "bounds": "5caba9245fd15740e53e41e50f8b469dab4b2de0"
+  },
+  "local_replay": "PASS",
+  "local_source_binding": "local GA-05 factor; CI independently checks committed factor",
+  "lean": "NOT_FORMALIZED",
+  "ga02_workflow": 49242101802,
+  "ga02_comparator": "PASS",
+  "algorithm_controls": {
+    "brute_force_transport_cases": 64,
+    "dijkstra_source_checks": 384,
+    "predecessor_path_checks": 2304,
+    "greedy_traps": 1,
+    "zero_mass_cases": 1
+  }
+}

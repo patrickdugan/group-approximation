@@ -1,0 +1,79 @@
+name: GA-06 exact coefficient transport
+on:
+  push:
+    branches: ['research/ga-06']
+    paths: ['notes/ga-06/**', '.github/workflows/ga06-exact.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /notes/ga-02/
+            /notes/ga-03/
+            /notes/ga-04/
+            /notes/ga-05/
+            /notes/ga-06/
+            /GroupApproximation/Sofic/LiteralP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13RotationReplay/
+            /GroupApproximation/Sofic/LiteralBaseRotationRetract.lean
+            /GroupApproximation/Sofic/LiteralNonMFPresentation.lean
+      - name: Install pinned numeric runtime
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ga06-venv"
+          "$RUNNER_TEMP/ga06-venv/bin/python" -m pip install --only-binary=:all: numpy==2.3.5
+          echo "$RUNNER_TEMP/ga06-venv/bin" >> "$GITHUB_PATH"
+      - name: Full source-bound replay
+        run: bash notes/ga-06/run.sh "$RUNNER_TEMP/ga06-receipts"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: ga06-exact-receipts
+          path: ${{ runner.temp }}/ga06-receipts/
+          if-no-files-found: error
+  publish:
+    needs: exact
+    if: github.repository == 'patrickdugan/group-approximation' && github.ref == 'refs/heads/research/ga-06'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: notes/ga-06
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ga06-exact-receipts
+          path: ${{ runner.temp }}/ga06-receipts
+      - name: Publish exact source-bound receipts
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/ga06-receipts" <<'PY'
+          import json,shutil,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); a=json.loads((p/'transport-receipt.json').read_text()); b=json.loads((p/'bounds-receipt.json').read_text())
+          assert a['source_binding']['GA06_exact_signed_cost_bindings']==72
+          assert a['factor_sha256']==b['transport_factor_sha256']=='b3fed3aca65600a57d9db24c4a104e32b4d8625a3f89f780e58278413d147a3c'
+          assert b['status']=='PASS_GA06_BOUNDS' and all(b['tests'].values())
+          for name in ('ga05-reverified.json','algorithm-controls.json','transport-receipt.json','bounds-receipt.json'):
+              shutil.copyfile(p/name,Path('notes/ga-06')/name)
+          PY
+          test "$(git ls-remote origin refs/heads/research/ga-06 | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add notes/ga-06/ga05-reverified.json notes/ga-06/algorithm-controls.json notes/ga-06/transport-receipt.json notes/ga-06/bounds-receipt.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "GA-06: publish exact source-bound transport and bound receipts"
+          git push origin HEAD:refs/heads/research/ga-06

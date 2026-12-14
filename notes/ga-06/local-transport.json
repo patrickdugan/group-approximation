@@ -1,0 +1,61 @@
+{
+  "status": "PASS_TRANSPORT",
+  "source_binding": null,
+  "factor_sha256": "229398137a90cc9b55f59927ebf3f38f2e6c9444c840878454556105d494d03f",
+  "partition": {
+    "rules": 564,
+    "words": 193261,
+    "classes": 59805,
+    "edges": 1038612,
+    "forest_edges": 133456,
+    "max_depth": 30,
+    "support": 241,
+    "raw_words": 51457,
+    "product_entries": 58081,
+    "product_classes": 21591,
+    "max_area": 1358
+  },
+  "old": {
+    "factor_rows": 161,
+    "factor_columns": 241,
+    "factor_denominator": 1000000,
+    "max_factor_numerator": 2302848,
+    "residual_augmentation": 0,
+    "residual_l1_numerator": 256638850900,
+    "denominator": 5000000000000,
+    "absorption_numerators": [
+      279622987920,
+      278269310140,
+      278117582415,
+      275284868915,
+      275048443615,
+      274527494205,
+      92565253700,
+      92023820800,
+      92843689980
+    ],
+    "absorption_denominator": 10000000000000,
+    "loss": "3495287349/125000000000",
+    "loss_decimal": 0.027962298792,
+    "area_numerator": 1420821642417464380,
+    "area_denominator": 5000000000000,
+    "error_constant_decimal": 284164.3284834929,
+    "gap_floor": "17/100",
+    "error_ceiling": 300000,
+    "pass": true
+  },
+  "transport": {
+    "direct_edges": 10497,
+    "transports": 29866,
+    "optimal_transports": 29905,
+    "optimal_iterations": 30163,
+    "improved_classes": 421,
+    "greedy_savings": 1970125137295885,
+    "greedy_classes": 12782,
+    "rule_count": 2244,
+    "max_class": 25
+  },
+  "area_numerator": 493077268098541370,
+  "denominator": 5000000000000,
+  "error": 98615.45361970828
+}
