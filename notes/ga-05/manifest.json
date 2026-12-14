@@ -1,0 +1,113 @@
+{
+  "parent_commit": "89b84bf88fd36115f84ba3138e0ee3cb5f28a21f",
+  "sources": [
+    {
+      "path": "notes/ga-03/manifest.json",
+      "blob": "54298aa99a6cda738f0d71a8170cd7ee5d6ca70b"
+    },
+    {
+      "path": "notes/ga-04/manifest.json",
+      "blob": "3294ce2d6f23167b44e5823284481e614c2892b3"
+    },
+    {
+      "path": "GroupApproximation/Sofic/LiteralP13Presentation.lean",
+      "blob": "a677fc026265ae70313bafc308ab0adc4a2e7b0c"
+    }
+  ],
+  "code_blobs": {
+    "normal_forms": "e2ae5064f5b00061eace9f943e11bb6a76cacea1",
+    "certificate": "ec7b66a8c143bb0947ddb488a6c6274a45d737f2"
+  },
+  "local_factor": {
+    "sha256": "229398137a90cc9b55f59927ebf3f38f2e6c9444c840878454556105d494d03f",
+    "git_blob": "857a16f369633cc40dc8fdcaeaf11ebe238a7f7c",
+    "bytes": 224548
+  },
+  "local_discovery": "PASS",
+  "local_fresh_exact_verifier": "PASS",
+  "local_source_binding": "standalone; bound source replay required in CI",
+  "lean": "NOT_FORMALIZED",
+  "local_python": "3.13.5 / NumPy 2.3.5",
+  "local_receipt": {
+    "status": "PASS_EXACT_AFFINE_SOS",
+    "partition": {
+      "rules": 564,
+      "words": 193261,
+      "classes": 59805,
+      "edges": 1038612,
+      "forest_edges": 133456,
+      "max_depth": 30,
+      "support": 241,
+      "raw_words": 51457,
+      "product_entries": 58081,
+      "product_classes": 21591,
+      "max_area": 1358
+    },
+    "certificate": {
+      "factor_rows": 161,
+      "factor_columns": 241,
+      "factor_denominator": 1000000,
+      "max_factor_numerator": 2302848,
+      "residual_augmentation": 0,
+      "residual_l1_numerator": 256638850900,
+      "denominator": 5000000000000,
+      "absorption_numerators": [
+        279622987920,
+        278269310140,
+        278117582415,
+        275284868915,
+        275048443615,
+        274527494205,
+        92565253700,
+        92023820800,
+        92843689980
+      ],
+      "absorption_denominator": 10000000000000,
+      "loss": "3495287349/125000000000",
+      "loss_decimal": 0.027962298792,
+      "area_numerator": 1420821642417464380,
+      "area_denominator": 5000000000000,
+      "error_constant_decimal": 284164.3284834929,
+      "gap_floor": "17/100",
+      "error_ceiling": 300000,
+      "pass": true
+    },
+    "bounds": {
+      "gap": "17/100",
+      "error_constant": 300000,
+      "base_delta_exponent": 28,
+      "full_eta_exponent": 37,
+      "low_band_ceiling": "49/6400",
+      "high_band_floor": "4/25",
+      "marked_bound": "5 eta"
+    },
+    "tests": {
+      "rotation_forest_replayed": true,
+      "support_roster": true,
+      "product_partition": true,
+      "exact_PSD_by_factor": true,
+      "augmentation_zero": true,
+      "positive_residual_absorption": true,
+      "operator_rewrite_budget": true,
+      "low_endpoint_gap": true,
+      "high_endpoint_gap": true,
+      "stable_and_lamp_tuple": true,
+      "corner_upper": true,
+      "corner_lower": true,
+      "corner_polar": true,
+      "corner_relator": true,
+      "adjoint_inflation": true
+    },
+    "negative_controls": [
+      "balanced factor mutation rejected",
+      "augmentation mutation rejected"
+    ],
+    "factor_sha256": "229398137a90cc9b55f59927ebf3f38f2e6c9444c840878454556105d494d03f",
+    "source_binding": null,
+    "discovery": {
+      "iteration": 720,
+      "floating_loss": 0.027471242343757852,
+      "method": "Douglas-Rachford PSD/affine projection"
+    }
+  }
+}

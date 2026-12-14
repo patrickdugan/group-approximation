@@ -1,0 +1,82 @@
+{
+  "status": "PASS_EXACT_AFFINE_SOS",
+  "partition": {
+    "rules": 564,
+    "words": 193261,
+    "classes": 59805,
+    "edges": 1038612,
+    "forest_edges": 133456,
+    "max_depth": 30,
+    "support": 241,
+    "raw_words": 51457,
+    "product_entries": 58081,
+    "product_classes": 21591,
+    "max_area": 1358
+  },
+  "certificate": {
+    "factor_rows": 161,
+    "factor_columns": 241,
+    "factor_denominator": 1000000,
+    "max_factor_numerator": 2302848,
+    "residual_augmentation": 0,
+    "residual_l1_numerator": 255908374240,
+    "denominator": 5000000000000,
+    "absorption_numerators": [
+      277923221250,
+      277942128055,
+      277268090790,
+      275526879525,
+      275773567550,
+      274705100320,
+      91858195280,
+      92259593540,
+      92014386700
+    ],
+    "absorption_denominator": 10000000000000,
+    "loss": "55588425611/2000000000000",
+    "loss_decimal": 0.0277942128055,
+    "area_numerator": 1420821209753092810,
+    "area_denominator": 5000000000000,
+    "error_constant_decimal": 284164.24195061857,
+    "gap_floor": "17/100",
+    "error_ceiling": 300000,
+    "pass": true
+  },
+  "bounds": {
+    "gap": "17/100",
+    "error_constant": 300000,
+    "base_delta_exponent": 28,
+    "full_eta_exponent": 37,
+    "low_band_ceiling": "49/6400",
+    "high_band_floor": "4/25",
+    "marked_bound": "5 eta"
+  },
+  "tests": {
+    "rotation_forest_replayed": true,
+    "support_roster": true,
+    "product_partition": true,
+    "exact_PSD_by_factor": true,
+    "augmentation_zero": true,
+    "positive_residual_absorption": true,
+    "operator_rewrite_budget": true,
+    "low_endpoint_gap": true,
+    "high_endpoint_gap": true,
+    "stable_and_lamp_tuple": true,
+    "corner_upper": true,
+    "corner_lower": true,
+    "corner_polar": true,
+    "corner_relator": true,
+    "adjoint_inflation": true
+  },
+  "negative_controls": [
+    "balanced factor mutation rejected",
+    "augmentation mutation rejected"
+  ],
+  "factor_sha256": "b3fed3aca65600a57d9db24c4a104e32b4d8625a3f89f780e58278413d147a3c",
+  "source_binding": {
+    "P13_relators": 13,
+    "signed_shear_actions": 72,
+    "max_shear_cost": 102
+  },
+  "discovery": null
+}
