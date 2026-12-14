@@ -1,0 +1,53 @@
+{
+  "status": "GA13_TERM_ASSEMBLY_SUBMITTED",
+  "parent": "5eb4d7c70c94eb7465fbcc7623e3c30ba51d8933",
+  "source_commit": "feb1540019854e563730f722695edbf99e3bb183",
+  "source_blob": "fd41239a65e8d3d8abac8a45e8fd518d82b2fb3e",
+  "run": 49399542191,
+  "jobs": [
+    {
+      "id": 152045267498,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare original presentation and source-bound table",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Check term allocation and roster soundness",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "planned_axiom_gates": 10,
+  "scope": "Generic checked term allocation and permutation soundness. Requires actual global roster binding and term-to-scaled-SOS identity."
+}
