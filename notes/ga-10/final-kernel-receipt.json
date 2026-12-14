@@ -1,0 +1,55 @@
+{
+  "status": "PASS_GA10_FULL_KERNEL",
+  "run": 49330235483,
+  "pilot_job": 151797068613,
+  "full_job": 151800390937,
+  "semantic_run": 49330766245,
+  "semantic_job": 151798963269,
+  "generated_artifact": {
+    "id": 16776093769,
+    "name": "ga10-generated",
+    "size_in_bytes": 1328890,
+    "url": "https://api.github.com/repos/patrickdugan/group-approximation/actions/artifacts/16776093769",
+    "archive_download_url": "https://api.github.com/repos/patrickdugan/group-approximation/actions/artifacts/16776093769/zip",
+    "expired": false,
+    "created_at": "2026-12-14T16:10:02Z",
+    "expires_at": "2027-03-14T16:05:50Z",
+    "updated_at": "2026-12-14T16:10:02Z",
+    "digest": "sha256:f9f95fb80c7b4176e6e901d86de0fa9027635ed1da24401568694b85e760a091",
+    "workflow_run": {
+      "id": 49330235483,
+      "repository_id": 1495998475,
+      "head_repository_id": 1495998475,
+      "head_branch": "research/ga-10",
+      "head_sha": "a8281b49ef36c13033128d01b9e5e6239a94d80e"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16778386390,
+      "name": "ga10-full-log",
+      "digest": "sha256:ae38e808d608c44d97e74214edbc22f080400639e6273bdd8a15838163669703",
+      "size_in_bytes": 1220
+    },
+    {
+      "id": 16776093769,
+      "name": "ga10-generated",
+      "digest": "sha256:f9f95fb80c7b4176e6e901d86de0fa9027635ed1da24401568694b85e760a091",
+      "size_in_bytes": 1328890
+    }
+  ],
+  "explicit_own_kernel_axiom_gates": 55,
+  "all_kernel_axiom_gates": 157,
+  "semantic_axiom_gates": [
+    "'GA10.Soundness.checked_path_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.atom_eval' depends on axioms: [propext]",
+    "'GA10.Soundness.bound_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.bound_mul' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.bound_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.bound_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.atom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA10.Soundness.checked_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "Complete concrete path checks against 88 costed primitive relators plus pointwise path semantics. Primitive defect assumptions remain explicit."
+}
