@@ -1,0 +1,36 @@
+name: GA-04 exact quantitative replay
+on:
+  push:
+    branches: ['research/ga-04']
+    paths:
+      - 'notes/ga-04/**'
+      - '.github/workflows/ga04-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /notes/ga-02/
+            /notes/ga-03/
+            /notes/ga-04/
+            /GroupApproximation/Sofic/LiteralP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13RotationReplay/
+            /GroupApproximation/Sofic/LiteralBaseRotationRetract.lean
+            /GroupApproximation/Sofic/LiteralNonMFPresentation.lean
+      - name: Full inherited and new exact replay
+        run: |
+          set -euo pipefail
+          node --version
+          python3 --version
+          GA04_REPLAY_PARENTS=1 bash notes/ga-04/run.sh
