@@ -1,0 +1,45 @@
+name: GA-09 Gram soundness
+on:
+  push:
+    branches: ['research/ga-09']
+    paths: ['notes/ga-09/GramSoundness.lean','notes/ga-09/GramKernel.lean','.github/workflows/ga09-soundness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  soundness:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install pinned elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare Lean dependencies
+        run: |
+          lake exe cache get
+          lake build GroupApproximation.Meta.AxiomGuard
+      - name: Check literal word and Gram semantics
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ga09-soundness/GA08" "$RUNNER_TEMP/ga09-soundness/GA09"
+          cp notes/ga-08/LedgerKernel.lean "$RUNNER_TEMP/ga09-soundness/GA08/"
+          cp notes/ga-09/{GramKernel,GramSoundness}.lean "$RUNNER_TEMP/ga09-soundness/GA09/"
+          lake env bash -c 'set -euo pipefail
+            cd "$RUNNER_TEMP/ga09-soundness"
+            export LEAN_PATH="$PWD:$LEAN_PATH"
+            lean -DwarningAsError=true -o GA08/LedgerKernel.olean GA08/LedgerKernel.lean
+            lean -DwarningAsError=true -o GA09/GramKernel.olean GA09/GramKernel.lean
+            lean -DwarningAsError=true GA09/GramSoundness.lean' 2>&1 | tee "$RUNNER_TEMP/ga09-soundness.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga09-soundness-log
+          path: ${{ runner.temp }}/ga09-soundness.log
+          if-no-files-found: warn
