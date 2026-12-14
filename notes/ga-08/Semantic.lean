@@ -14,7 +14,9 @@ theorem checked_balance (c : FlowClass) (hc : checkFlow c = true)
   have hlast : (List.range c.raw.length).all (fun j =>
       decide (massAt c j = c.raw[j]?.getD 0 -
         (if j = c.root then c.net else 0))) = true := by
-    exact (Bool.and_eq_true.mp hc).2
+    unfold checkFlow at hc
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
+    tauto
   exact of_decide_eq_true ((List.all_eq_true.mp hlast) i (List.mem_range.mpr hi))
 
 theorem checked_root (c : FlowClass) (hc : checkFlow c = true) :
@@ -48,11 +50,11 @@ private theorem one_arc (a : Arc) (n : Nat) (v : Nat → E)
   have hsrc : (∑ i ∈ Finset.range n,
       (if a.src = i then (a.mass : ℝ) else 0) • v i) =
       (a.mass : ℝ) • v a.src := by
-    simp [apply_ite, Finset.mem_range, hs, eq_comm]
+    simp [Finset.mem_range, hs, eq_comm]
   have hdst : (∑ i ∈ Finset.range n,
       (if a.dst = i then (a.mass : ℝ) else 0) • v i) =
       (a.mass : ℝ) • v a.dst := by
-    simp [apply_ite, Finset.mem_range, hd, eq_comm]
+    simp [Finset.mem_range, hd, eq_comm]
   simp only [arcMass, Int.cast_sub, Int.cast_ite, Int.cast_natCast, Int.cast_zero,
     sub_smul, Finset.sum_sub_distrib, hsrc, hdst, smul_sub]
 
@@ -81,7 +83,7 @@ theorem checked_flow_identity (c : FlowClass) (hc : checkFlow c = true)
   have hroot : (∑ i ∈ Finset.range c.raw.length,
       (if i = c.root then (c.net : ℝ) else 0) • v i) =
       (c.net : ℝ) • v c.root := by
-    simp [apply_ite, Finset.mem_range, checked_root c hc]
+    simp [Finset.mem_range, checked_root c hc]
   calc
     _ = ∑ i ∈ Finset.range c.raw.length,
           ((c.raw[i]?.getD 0 : ℝ) • v i -
@@ -97,7 +99,7 @@ theorem checked_flow_identity (c : FlowClass) (hc : checkFlow c = true)
 private theorem list_transport_bound (as : List Arc) (v : Nat → E) (ε : ℝ)
     (hd : ∀ a ∈ as, ‖v a.src - v a.dst‖ ≤ (a.cost : ℝ) * ε) :
     ‖(as.map fun a => (a.mass : ℝ) • (v a.src - v a.dst)).sum‖ ≤
-      ((as.map fun a => a.mass * a.cost).sum : ℝ) * ε := by
+      (((as.map fun a => a.mass * a.cost).sum : Nat) : ℝ) * ε := by
   induction as with
   | nil => simp
   | cons a as ih =>
@@ -113,8 +115,7 @@ private theorem list_transport_bound (as : List Arc) (v : Nat → E) (ε : ℝ)
             ‖(as.map fun b => (b.mass : ℝ) • (v b.src - v b.dst)).sum‖ :=
               norm_add_le _ _
         _ ≤ _ := by
-          rw [mul_assoc]
-          exact add_le_add ha (ih hrest)
+          simpa only [mul_assoc] using add_le_add ha (ih hrest)
 
 /-- Soundness theorem for a checked finite coefficient class. The
 right-hand side is the exact arithmetic budget checked by flowCost. -/
