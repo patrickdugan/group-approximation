@@ -1,0 +1,43 @@
+name: GA-08 checked ledger semantics
+on:
+  push:
+    branches: ['research/ga-08']
+    paths: ['notes/ga-08/Semantic.lean', 'notes/ga-08/LedgerKernel.lean', '.github/workflows/ga08-semantic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  semantic:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install pinned elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare Lean dependencies
+        run: |
+          lake exe cache get
+          lake build GroupApproximation.Meta.AxiomGuard
+      - name: Check flow checker soundness
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ga08-semantic/GA08"
+          cp notes/ga-08/{LedgerKernel,Semantic}.lean "$RUNNER_TEMP/ga08-semantic/GA08/"
+          lake env bash -c 'set -euo pipefail
+            cd "$RUNNER_TEMP/ga08-semantic"
+            export LEAN_PATH="$PWD:$LEAN_PATH"
+            lean -DwarningAsError=true -o GA08/LedgerKernel.olean GA08/LedgerKernel.lean
+            lean -DwarningAsError=true GA08/Semantic.lean' 2>&1 | tee "$RUNNER_TEMP/ga08-semantic.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga08-semantic-log
+          path: ${{ runner.temp }}/ga08-semantic.log
+          if-no-files-found: warn

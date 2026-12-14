@@ -1,0 +1,14 @@
+{
+  "status": "PASS_GA08_GRAM_BOUND_LEDGER",
+  "tested_commit": "0454113fd134748535d7321d5a7f9088690492a7",
+  "run": 49307985208,
+  "job": 151717520827,
+  "artifact": 16763097849,
+  "artifact_digest": "sha256:2893192ad51c2b2584c96bc51747de6f35078d15f72fea2cc1f23120e624ae41",
+  "artifact_bytes": 990072,
+  "generated_source_hashes_identical": true,
+  "generated_files": 46,
+  "explicit_axiom_gates": 97,
+  "raw_sha256": "73c1c475453ae5197c4428420406ffbea5b2840761462da6217520bbd25b0abd",
+  "scope": "The complete arithmetic ledger passed; Gram binding is independent external arithmetic, path distances remain source-bound external inputs."
+}

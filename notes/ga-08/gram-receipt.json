@@ -1,0 +1,15 @@
+{
+  "status": "PASS_INDEPENDENT_GRAM_EXPANSION",
+  "factor_rows": 161,
+  "factor_columns": 241,
+  "ordered_products": 58081,
+  "unique_dot_products": 29161,
+  "raw_words": 51457,
+  "raw_zero_coefficients": 0,
+  "denominator": "5000000000000",
+  "raw_augmentation": "0",
+  "raw_l1_numerator": "11331781449568880",
+  "positive_mass": "5665890724784440",
+  "negative_mass": "5665890724784440",
+  "raw_sha256": "73c1c475453ae5197c4428420406ffbea5b2840761462da6217520bbd25b0abd"
+}
