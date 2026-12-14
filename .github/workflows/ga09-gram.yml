@@ -1,0 +1,121 @@
+name: GA-09 exact Gram kernel
+on:
+  push:
+    branches: ['research/ga-09']
+    paths: ['notes/ga-09/GramKernel.lean', 'notes/ga-09/export_gram.py', 'notes/ga-09/compile-gram.sh', '.github/workflows/ga09-gram.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ga09-gram-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /notes/ga-02/
+            /notes/ga-03/
+            /notes/ga-04/
+            /notes/ga-05/
+            /notes/ga-06/
+            /notes/ga-08/
+            /notes/ga-09/
+            /GroupApproximation/Meta/AxiomGuard.lean
+            /GroupApproximation/Sofic/LiteralP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13RotationReplay/
+            /GroupApproximation/Sofic/LiteralBaseRotationRetract.lean
+            /GroupApproximation/Sofic/LiteralNonMFPresentation.lean
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+      - name: Install pinned elan and numeric runtime
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/ga09-venv"
+          "$RUNNER_TEMP/ga09-venv/bin/python" -m pip install --only-binary=:all: numpy==2.3.5
+          echo "$RUNNER_TEMP/ga09-venv/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct and bind both ledgers
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          bash notes/ga-06/run.sh "$RUNNER_TEMP/ga06"
+          node notes/ga-08/gram-check.js .
+          python3 notes/ga-08/export_ledger.py "$RUNNER_TEMP/ga09"
+          python3 notes/ga-09/export_gram.py "$RUNNER_TEMP/ga09"
+      - name: Kernel pilot
+        run: |
+          set -euo pipefail
+          lake build GroupApproximation.Meta.AxiomGuard
+          lake env bash notes/ga-09/compile-gram.sh "$RUNNER_TEMP/ga09" pilot 2>&1 | tee "$RUNNER_TEMP/ga09-pilot.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga09-generated
+          path: |
+            ${{ runner.temp }}/ga09/GA08/*.lean
+            ${{ runner.temp }}/ga09/GA09/*.lean
+            ${{ runner.temp }}/ga09/*receipt.json
+            ${{ runner.temp }}/ga09-pilot.log
+          if-no-files-found: warn
+  complete:
+    needs: pilot
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /notes/ga-09/
+            /GroupApproximation/Meta/AxiomGuard.lean
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+      - name: Install pinned elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ga09-generated
+          path: ${{ runner.temp }}/ga09-download
+      - name: Verify source archive and run complete kernel replay
+        run: |
+          set -euo pipefail
+          receipt="$(find "$RUNNER_TEMP/ga09-download" -name ga09-export-receipt.json -print -quit)"
+          test -n "$receipt"
+          root="$(dirname "$receipt")"
+          python3 - "$root" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          for name,sub in [('export-receipt.json','GA08'),('ga09-export-receipt.json','GA09')]:
+              receipt=json.loads((p/name).read_text())
+              for f,digest in receipt['files'].items():
+                  assert hashlib.sha256((p/sub/f).read_bytes()).hexdigest()==digest, f
+          PY
+          lake build GroupApproximation.Meta.AxiomGuard
+          lake env bash notes/ga-09/compile-gram.sh "$root" full 2>&1 | tee "$RUNNER_TEMP/ga09-full.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga09-full-log
+          path: ${{ runner.temp }}/ga09-full.log
+          if-no-files-found: warn
