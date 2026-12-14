@@ -1,0 +1,116 @@
+{
+  "status": "PASS_REMOTE_PRIMITIVE_WITNESSES",
+  "parent": "af027ecc4afe7f897cf696b5108398e2a6bd0ce7",
+  "ga09_final_receipt": "9717dd23fd4f0990747b2525c863c0bf54619646",
+  "tested_commit": "e438803fc6439e605529c5bd090bfc01b6205392",
+  "source_blobs": {
+    "export_primitives.js": "c17abe7a53000d74c8ebf46712308aab9f38c7c1",
+    "rotation-ledger.json": "71934ef876ce20615c5ad49866ea15a90677c3ca",
+    "shear-witnesses.json": "e081eb3dbbd24994f179c424464d3f1892a734c9",
+    "PrimitiveData.lean": "096eae96fc29d3ada4675846e76715b49ea329f7",
+    "PrimitiveTable.lean": "25d8b66d1fe74a4e1101cc434c7db466bda26917",
+    "primitive-receipt.json": "5b14170b865b5eee582eca881796a0a79a9ecaf2",
+    "Primitive.lean": "e03d0e4e2ae7434f0ac0d1dd34acb41c4d97e5c3",
+    "FlowBridge.lean": "0e8b6412d50c9d1f4fe0f09a7038b840e13dd936"
+  },
+  "receipt": {
+    "status": "PASS_PRIMITIVE_FREE_WORD_EXPORT",
+    "original_relators": 20,
+    "primitive_relators": 88,
+    "rotation_relators": 13,
+    "translation_commutators": 3,
+    "signed_shears": 72,
+    "direct": 454,
+    "derived": 12,
+    "rotation_atoms": 893,
+    "shear_atoms": 2448,
+    "total_atoms": 3344,
+    "max_atoms": 219,
+    "negative_controls": 2
+  },
+  "exact_ci_source_gate": "PASS",
+  "ga10_table_sha256": "60c987f54625a8f3aceff80532bb5e123a6a06e3bfd1016cb70cd474e07216e9",
+  "run": 49391817139,
+  "kernel_job": [
+    {
+      "name": "primitive",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact source-bound witness regeneration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare original presentation and axiom guard",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Check original presentation and primitive paths",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "scope": "Source-bound data replay passed; initial Lean proof and all 18 axiom reports clean, job failed on two unused simp arguments. Both removed; complete warning-free workflow and FlowBridge are separate pending gates.",
+  "initial_lean": {
+    "tested_commit": "c05042cf915ffb34303e5890cfa1faa16e4b596b",
+    "run": 49391610979,
+    "job": 152017052391,
+    "status": "18_AXIOM_GATES_CLEAN_BUT_WARNING_AS_ERROR_FAILED",
+    "axiom_reports": [
+      "'GA11.Primitive.originalSize' depends on axioms: []",
+      "'GA11.Primitive.proofSize' depends on axioms: []",
+      "'GA11.Primitive.imageSize' depends on axioms: []",
+      "'GA11.Primitive.originalCostsOK' depends on axioms: []",
+      "'GA11.Primitive.originalLookupCost' depends on axioms: [propext, Quot.sound]",
+      "'GA11.Primitive.imageAt_inv' depends on axioms: [propext, Quot.sound]",
+      "'GA11.Primitive.primitivesChecked' depends on axioms: [propext]",
+      "'GA11.Primitive.checkedAt' depends on axioms: [propext, Quot.sound]",
+      "'GA11.Primitive.affineAssign_inverse' depends on axioms: [propext, Quot.sound]",
+      "'GA11.Primitive.eval_substitute' depends on axioms: [propext]",
+      "'GA11.Primitive.primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.originalLetter_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.literal_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.originalAssign_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.eval_lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.originalRelatorBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.literal_primitive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA11.Primitive.literal_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "failures": [
+      "redundant Nat.mod_mod simp argument in imageAt_inv",
+      "redundant Nat.mod_mod simp argument in originalLetter_mod"
+    ]
+  },
+  "corrected_tested_commit": "8d484367c1e4bbc27a9bd6271f34cf166e66202a",
+  "corrected_run": 49392296189
+}

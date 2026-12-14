@@ -1,0 +1,41 @@
+{
+  "status": "PASS_GA11_LITERAL_PRIMITIVES_AND_FLOW",
+  "tested_commit": "8d484367c1e4bbc27a9bd6271f34cf166e66202a",
+  "run": 49392296189,
+  "job": 152019471699,
+  "artifact": 16808198698,
+  "artifact_digest": "sha256:1e6792ce7ef115da86591ba30332d3258ebe59b87a8c1b7b44b207d83ab37283",
+  "original_relators": 20,
+  "primitive_relators": 88,
+  "explicit_axiom_gates": 20,
+  "axiom_reports": [
+    "'GA11.Primitive.originalSize' depends on axioms: []",
+    "'GA11.Primitive.proofSize' depends on axioms: []",
+    "'GA11.Primitive.imageSize' depends on axioms: []",
+    "'GA11.Primitive.originalCostsOK' depends on axioms: []",
+    "'GA11.Primitive.originalLookupCost' depends on axioms: [propext, Quot.sound]",
+    "'GA11.Primitive.imageAt_inv' depends on axioms: [propext, Quot.sound]",
+    "'GA11.Primitive.primitivesChecked' depends on axioms: [propext]",
+    "'GA11.Primitive.checkedAt' depends on axioms: [propext, Quot.sound]",
+    "'GA11.Primitive.affineAssign_inverse' depends on axioms: [propext, Quot.sound]",
+    "'GA11.Primitive.eval_substitute' depends on axioms: [propext]",
+    "'GA11.Primitive.primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.originalLetter_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.literal_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.originalAssign_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.eval_lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.originalRelatorBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.literal_primitive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.Primitive.literal_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA11.FlowBridge.class_checked_path' depends on axioms: [propext]",
+    "'GA11.FlowBridge.literal_flow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "source_blobs": {
+    "Primitive.lean": "e03d0e4e2ae7434f0ac0d1dd34acb41c4d97e5c3",
+    "FlowBridge.lean": "0e8b6412d50c9d1f4fe0f09a7038b840e13dd936",
+    "PrimitiveData.lean": "096eae96fc29d3ada4675846e76715b49ea329f7",
+    "PrimitiveTable.lean": "25d8b66d1fe74a4e1101cc434c7db466bda26917",
+    "export_primitives.js": "c17abe7a53000d74c8ebf46712308aab9f38c7c1"
+  },
+  "scope": "Actual literal presentation to 88 primitive bounds, arbitrary checked path and class-level coefficient bound. Aggregate Gram/ledger and spectral/corner assembly remain."
+}
