@@ -60,8 +60,9 @@ private theorem list_cauchy (l : List ℝ) :
             (l.length : ℝ) * ((l.length : ℝ) + 1) *
               (a ^ 2 + (l.map fun x ↦ x ^ 2).sum) := by
           nlinarith only [hi, sq_nonneg ((l.length : ℝ) * a - l.sum)]
-        apply (mul_le_mul_left₀ hn).mp
-        simpa only [mul_assoc] using hp
+        by_contra! hbad
+        have hpos := mul_pos hn (sub_pos.mpr hbad)
+        nlinarith only [hp, hpos]
 
 /-- Squared displacement charged by word length times the sum of squared
 letter displacements. -/
