@@ -30,3 +30,21 @@ The established conventional GA-06 threshold remains eta <= 1/12000000000 and th
 ## Replay
 
 The branch workflow ga12-aggregate.yml regenerates the source-bound primitive table, builds the original presentation and axiom guard, checks the inherited semantic modules and finally elaborates Aggregate.lean and Residual.lean with warningAsError=true. The runner uses Lean v4.32.0 and pinned Mathlib. The previous GA-11 successful run is independent of this pending new qualification.
+
+
+## Continuation: aggregate pass, residual repair, concrete batch binding
+
+Run 49394717601 compiled Aggregate.lean and passed all ten of its axiom audits, including literal_ledger_transport. Four initial Residual.lean theorems also passed their axiom gates. The workflow failed at word_charge_bound because the general signed-displacement simplification rule kept reapplying modulo 9 to its own output. Its six dependent gates therefore failed. Commit 08c6da3bd9e53972d5a833c16608c0954e5273a5 replaces that unbounded simplifier call with a single List.map_congr_left equality and a directed rewrite; theorem statements and constants are unchanged. The corrected run is 49396705672.
+
+The new export_concrete.py and compile-concrete.sh bind every previously checked GA08 coefficient batch to the corresponding GA10 path batch. The exporter checks the exact inherited SHA-256 file manifests (46 files in each), the common raw polynomial digest, the complete summary, and the byte equality of the GA10 relator table with GA11's verified primitive table. It generates 43 wrapper modules and a concrete total module. Each batch constructor references the original declarations; the new proof reuses their existing Boolean checks and integer summary theorems. The total module targets ledgerChecked, summary_eq, gateChecked, exactCost, exactAugmentation and exact_transport. It preserves all 675 batches, 21,591 classes and 29,905 arcs, with exact unscaled cost 493077219295520205. It does not add a caller-supplied transport cost or pairwise distance hypothesis.
+
+The new source and independent CI are committed at e17990062b07274b324a99c37a88f1e24b3b1c69. The concrete qualification run is 49397068419. At the continuation receipt both corrected jobs were still active; neither the residual repair nor the new concrete total theorem is claimed to have passed. The initial Aggregate module is kernel checked, including its global transport theorem conditional on batch and summary checks.
+
+For a fresh concrete replay:
+
+    node notes/ga-08/gram-check.js .
+    python3 notes/ga-08/export_ledger.py /tmp/ga12-concrete
+    python3 notes/ga-10/export_paths.py /tmp/ga12-concrete
+    python3 notes/ga-12/export_concrete.py /tmp/ga12-concrete
+
+The branch workflow ga12-concrete.yml prepares the remaining inherited sources, builds the actual literal presentation and checks the new modules. Its pilot checks the first shard before attempting all 43. The final SOS evaluation identity still requires the Gram-term roster to be assembled with these exact same raw ledger declarations. Spectral/corner work is still outstanding. No new numerical threshold or factor was introduced.

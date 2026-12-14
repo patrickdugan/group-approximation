@@ -1,0 +1,140 @@
+{
+  "status": "GA12_AGGREGATE_PASSED_RESIDUAL_REPAIR_AND_CONCRETE_BINDING_SUBMITTED",
+  "parent": "7da55cd1c7bfa9654beb93ad4bed83723d799f34",
+  "first_run": 49394717601,
+  "first_tested_commit": "4ccd08b16921bd935ea496a407bb0db03b5ad339",
+  "first_run_result": "FAILED_AT_RESIDUAL_SIMPLIFIER_RECURSION",
+  "verified_aggregate_gates": [
+    "'GA12.Aggregate.batch_class_certificate' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.ledger_class_certificate' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.bundle_cost' depends on axioms: [propext]",
+    "'GA12.Aggregate.bundle_aug' depends on axioms: [propext]",
+    "'GA12.Aggregate.bundle_charge' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.gate_cost' depends on axioms: [propext]",
+    "'GA12.Aggregate.gate_aug' depends on axioms: [propext]",
+    "'GA12.Aggregate.gate_charge' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.total_transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Aggregate.literal_ledger_transport' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "verified_residual_prefix_gates": [
+    "'GA12.Residual.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.affineU_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.signed_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.signed_count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "aggregate_blob": "1bad6782ff8a9119f3869240f36c7c65aacbb362",
+  "residual_repair_commit": "08c6da3bd9e53972d5a833c16608c0954e5273a5",
+  "residual_blob": "4fce9e3a60a50f0e5b2c5c5a54f6d52044085787",
+  "residual_retry": 49396705672,
+  "residual_jobs": [
+    {
+      "id": 152035137504,
+      "name": "aggregate",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare original presentation and source-bound table",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Check global transport and residual soundness",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "concrete_tested_commit": "e17990062b07274b324a99c37a88f1e24b3b1c69",
+  "concrete_run": 49397068419,
+  "concrete_jobs": [
+    {
+      "id": 152036442686,
+      "name": "concrete",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan and numeric runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Regenerate source-bound ledger and path data",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Prepare original presentation and axiom guard",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Check concrete batch assembly",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "concrete_scope": {
+    "shards": 43,
+    "batches": 675,
+    "classes": 21591,
+    "arcs": 29905,
+    "expected_exact_cost": "493077219295520205"
+  },
+  "source_blobs": {
+    "Aggregate.lean": "1bad6782ff8a9119f3869240f36c7c65aacbb362",
+    "Residual.lean": "4fce9e3a60a50f0e5b2c5c5a54f6d52044085787",
+    "export_concrete.py": "8cc4fa6c2c5028b9f53b298565d424610a85ecf0",
+    "compile-concrete.sh": "3c1e33855f805c1c9765c908faf48022f06f026b"
+  },
+  "scope": "All Aggregate theorems passed initial Lean elaboration and axiom audit. Residual suffix failed at nonterminating rewrite; repaired source and actual batch binding still require their independent CI gates."
+}
