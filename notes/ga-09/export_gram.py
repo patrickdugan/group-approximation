@@ -55,7 +55,8 @@ def columns(folder,factor,support):
     for i in range(0,N,COL_BLOCK):
         cols=factor[:,i:i+COL_BLOCK].T
         name=f"c{len(names)}"; names.append(name)
-        eq=f"transposeN {len(cols)} (rows.map fun r => r.drop {i}) = {name}"
+        source = "rows" if i == 0 else f"(rows.map fun r => r.drop {i})"
+        eq=f"transposeN {len(cols)} {source} = {name}"
         lines += [f"def {name} : List (List Int) := [",
                   ",\n".join(arr(map(lit,col)) for col in cols),"]",
                   f"theorem {name}_eq : {eq} := by decide +kernel"]

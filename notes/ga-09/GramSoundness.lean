@@ -113,6 +113,7 @@ theorem gram_energy (F : K → I → ℝ) (v : I → E) :
     apply Finset.sum_congr rfl
     intro j hj
     simp [inner_smul_left, inner_smul_right, mul_assoc]
+    ring
   calc
     (∑ k, ‖∑ i, F k i • v i‖ ^ 2) =
         ∑ k, ∑ i, ∑ j, (F k i * F k j) * inner ℝ (v i) (v j) :=
