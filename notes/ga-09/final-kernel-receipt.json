@@ -1,0 +1,56 @@
+{
+  "status": "PASS_GA09_FULL_KERNEL",
+  "run": 49329380623,
+  "pilot_job": 151793994681,
+  "full_job": 151803975800,
+  "semantic_run": 49329380565,
+  "semantic_job": 151793992712,
+  "generated_artifact": {
+    "id": 16776189561,
+    "name": "ga09-generated",
+    "size_in_bytes": 1624261,
+    "url": "https://api.github.com/repos/patrickdugan/group-approximation/actions/artifacts/16776189561",
+    "archive_download_url": "https://api.github.com/repos/patrickdugan/group-approximation/actions/artifacts/16776189561/zip",
+    "expired": false,
+    "created_at": "2026-12-14T16:14:34Z",
+    "expires_at": "2027-03-14T16:01:56Z",
+    "updated_at": "2026-12-14T16:14:34Z",
+    "digest": "sha256:e9acea0d88511cb5a0adb155faadce02d150ed82e4cfb80780f1802aeb410073",
+    "workflow_run": {
+      "id": 49329380623,
+      "repository_id": 1495998475,
+      "head_repository_id": 1495998475,
+      "head_branch": "research/ga-09",
+      "head_sha": "728d8c629b090725f836f8d703ab71c146eaa944"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16783531492,
+      "name": "ga09-full-log",
+      "digest": "sha256:2a2f8336f7e014d4e933d0f636d424edd17a511f9b17f2390c9b9406cbe25492",
+      "size_in_bytes": 1536
+    },
+    {
+      "id": 16776189561,
+      "name": "ga09-generated",
+      "digest": "sha256:e9acea0d88511cb5a0adb155faadce02d150ed82e4cfb80780f1802aeb410073",
+      "size_in_bytes": 1624261
+    }
+  ],
+  "explicit_own_kernel_axiom_gates": 133,
+  "all_kernel_axiom_gates": 227,
+  "semantic_axiom_gates": [
+    "'GA09.Soundness.eval_append' depends on axioms: [propext]",
+    "'GA09.Soundness.push_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA09.Soundness.reduce_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA09.Soundness.eval_inverse_word' depends on axioms: [propext]",
+    "'GA09.Soundness.reduced_product_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA09.Soundness.checked_coefficient_sum' depends on axioms: [propext]",
+    "'GA09.Soundness.checked_term_word' depends on axioms: [propext, Quot.sound]",
+    "'GA09.Soundness.gram_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA09.Soundness.gram_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA09.Soundness.inner_inverse_product' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "Complete integer Gram, term and roster checks plus general semantic theorems; aggregate operator assembly remains open."
+}

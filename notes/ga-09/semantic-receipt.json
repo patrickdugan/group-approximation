@@ -1,0 +1,66 @@
+{
+  "status": "PASS_GA09_GRAM_SEMANTICS",
+  "tested_commit": "728d8c629b090725f836f8d703ab71c146eaa944",
+  "source_blob": "b1990f592bffebbbf3c9c27d30bc93d61f33fcf1",
+  "run": 49329380565,
+  "job": 151793992712,
+  "axiom_gates": [
+    "2026-12-14T16:03:53.0160354Z 'GA09.Soundness.eval_append' depends on axioms: [propext]",
+    "2026-12-14T16:03:53.0161250Z 'GA09.Soundness.push_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-14T16:03:53.0162102Z 'GA09.Soundness.reduce_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-14T16:03:53.0163513Z 'GA09.Soundness.eval_inverse_word' depends on axioms: [propext]",
+    "2026-12-14T16:03:53.0164355Z 'GA09.Soundness.reduced_product_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-14T16:03:53.0164970Z 'GA09.Soundness.checked_coefficient_sum' depends on axioms: [propext]",
+    "2026-12-14T16:03:53.0165448Z 'GA09.Soundness.checked_term_word' depends on axioms: [propext, Quot.sound]",
+    "2026-12-14T16:03:53.0166519Z 'GA09.Soundness.gram_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-14T16:03:53.0167205Z 'GA09.Soundness.gram_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-14T16:03:53.0167905Z 'GA09.Soundness.inner_inverse_product' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "corrected_concrete_run": 49329380623,
+  "concrete_jobs": [
+    {
+      "name": "pilot",
+      "id": 151793994681,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan and numeric runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reconstruct and bind both ledgers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Kernel pilot",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "scope": "General Gram square-factor and literal free-word semantics; complete concrete term roster remains a separate gate."
+}
