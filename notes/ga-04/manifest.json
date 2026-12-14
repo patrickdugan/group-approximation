@@ -2005,5 +2005,19 @@
     "previous_exponent": 14509,
     "improvement_bits": 13408
   },
-  "scope": "Conventional mathematical proof; new GA-04 Lean formalization not performed. GA-02 kernel pass recorded separately."
+  "scope": "Conventional mathematical proof; new GA-04 Lean formalization not performed. GA-02 kernel pass recorded separately.",
+  "verification": {
+    "python_blob": "a483fd36b37b2d07b996b6ac830c5e9738e596be",
+    "python_local_tests": 16,
+    "python_negative_controls": 3,
+    "python_status": "PASS: local Fraction replay; git hash-object matches committed Python script",
+    "remote_js": "PASS: fetched code and all four pinned inputs, reproduced manifest exactly",
+    "ga02_run": 49242101802,
+    "ga02_fresh_lean": "PASS",
+    "ga02_nanoda": "PASS",
+    "ga02_planted_axiom_rejection": "PASS",
+    "ga02_comparator": "IN_PROGRESS at observation",
+    "ga04_lean": "NOT_FORMALIZED",
+    "combined_runner": "branch-scoped GitHub Actions prepared; not yet executed at this receipt"
+  }
 }
