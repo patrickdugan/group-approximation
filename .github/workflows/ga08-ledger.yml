@@ -2,7 +2,7 @@ name: GA-08 integer ledger kernel
 on:
   push:
     branches: ['research/ga-08']
-    paths: ['notes/ga-08/LedgerKernel.lean', 'notes/ga-08/export_ledger.py', 'notes/ga-08/transport_export.py', 'notes/ga-08/compile-ledger.sh', '.github/workflows/ga08-ledger.yml']
+    paths: ['notes/ga-08/LedgerKernel.lean', 'notes/ga-08/export_ledger.py', 'notes/ga-08/transport_export.py', 'notes/ga-08/compile-ledger.sh', 'notes/ga-08/gram-check.js', 'notes/ga-08/gram-receipt.json', '.github/workflows/ga08-ledger.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,6 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           bash notes/ga-06/run.sh "$RUNNER_TEMP/ga06"
+          node notes/ga-08/gram-check.js .
           python3 notes/ga-08/export_ledger.py "$RUNNER_TEMP/ga08"
       - name: Build axiom guard and check every shard
         run: |

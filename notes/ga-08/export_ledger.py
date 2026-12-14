@@ -86,6 +86,13 @@ def main():
     data=t.build(); factor=t.read_factor(factor_path,data); old=t.cert_stats(data,factor)
     assert old==receipt["old"] and old["pass"]
     raw=t.raw_coefficients(data,factor); classes=[]
+    # Bind every raw integer coefficient to the independently expanded JS Gram.
+    keys={",".join(map(str,w)): int(c) for w,c in raw.items()}
+    canonical="".join(k+":"+str(keys[k])+"\n" for k in sorted(keys))
+    digest=hashlib.sha256(canonical.encode("ascii")).hexdigest()
+    expected=json.loads((ROOT/"notes/ga-08/gram-receipt.json").read_text())
+    assert digest==expected["raw_sha256"] and len(keys)==expected["raw_words"]
+    print("PASS_INDEPENDENT_GRAM_BINDING", digest, flush=True)
     def observe(j,words,root,net,coeff,arcs):
         assert j==len(classes)
         original=[int(raw[w]) for w in words]; assert sum(original)==net
@@ -126,7 +133,7 @@ def main():
            "#audit_closed_axioms GA08.Total.ledgerChecked","#audit_closed_axioms GA08.Total.gateChecked"]
     (folder/"Total.lean").write_text("\n".join(lines)+"\n")
     (folder/"LedgerKernel.lean").write_text((ROOT/"notes/ga-08/LedgerKernel.lean").read_text())
-    manifest={"source_factor_sha256":receipt["factor_sha256"],"summary":list(s),"shards":names,"batches":batches,
+    manifest={"source_factor_sha256":receipt["factor_sha256"],"summary":list(s),"shards":names,"batches":batches,"raw_sha256":digest,
               "files":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(folder.glob("*.lean"))},
               "scope":"Kernel arithmetic only; source-bound Python supplies Gram and paths."}
     (out/"export-receipt.json").write_text(json.dumps(manifest,indent=2)+"\n")
