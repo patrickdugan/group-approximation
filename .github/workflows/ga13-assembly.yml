@@ -1,0 +1,55 @@
+name: GA-13 term allocation soundness
+on:
+  push:
+    branches: ['research/ga-13']
+    paths: ['notes/ga-13/TermAssembly.lean','.github/workflows/ga13-assembly.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assembly:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install pinned elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare original presentation and source-bound table
+        run: |
+          set -euo pipefail
+          node notes/ga-11/export_primitives.js . "$RUNNER_TEMP/ga13"
+          lake exe cache get
+          lake build GroupApproximation.Sofic.LiteralNonMFPresentation GroupApproximation.Meta.AxiomGuard
+      - name: Check term allocation and roster soundness
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ga13"
+          mkdir -p "$d/GA07" "$d/GA08" "$d/GA09" "$d/GA12" "$d/GA13"
+          cp notes/ga-07/Analytic.lean "$d/GA07/"
+          cp notes/ga-08/{LedgerKernel,Semantic}.lean "$d/GA08/"
+          cp notes/ga-09/{GramKernel,GramSoundness}.lean "$d/GA09/"
+          cp notes/ga-10/{PathKernel,PathSoundness}.lean "$d/GA10/"
+          cp notes/ga-11/{Primitive,FlowBridge}.lean "$d/GA11/"
+          cp notes/ga-12/{Aggregate,Residual}.lean "$d/GA12/"
+          cp notes/ga-13/TermAssembly.lean "$d/GA13/"
+          lake env bash -c 'set -euo pipefail
+            cd "$RUNNER_TEMP/ga13"
+            export LEAN_PATH="$PWD:$LEAN_PATH"
+            for f in GA07/Analytic.lean GA08/LedgerKernel.lean GA08/Semantic.lean GA09/GramKernel.lean GA09/GramSoundness.lean GA10/PathKernel.lean GA10/PathSoundness.lean GA10/Table.lean GA11/Data.lean GA11/Primitive.lean GA11/FlowBridge.lean GA12/Aggregate.lean GA12/Residual.lean GA13/TermAssembly.lean; do
+              echo "CHECK $f"
+              lean -DwarningAsError=true -o "$(dirname "$f")/$(basename "$f" .lean).olean" "$f"
+            done
+            echo PASS_GA13_TERM_ASSEMBLY' 2>&1 | tee "$RUNNER_TEMP/ga13-lean.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga13-lean-log
+          path: ${{ runner.temp }}/ga13-lean.log
+          if-no-files-found: warn
