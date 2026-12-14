@@ -75,21 +75,30 @@ function auditTrace(name, files, inputs, consequence={}) {
   assert(state.length===0,"nonempty final word "+name);
   return {name,index,files:n,direct,derived,area,maxWord};
 }
-function auditAll(get, selected=Object.keys(config)) {
+function auditAll(get, selected=Object.keys(config), prior={}) {
   const dir="GroupApproximation/Sofic/";
   const i=parseInputs(get(dir+"LiteralP13Presentation.lean"),get(dir+"LiteralBaseP13RotationQuotient.lean"),get(dir+"LiteralBaseRotationRetract.lean"));
-  const out=[],consequence={};
-  // Torsion uses two already checked commuting-root relations.
-  const wanted=new Set(selected);
-  if(wanted.has("Torsion")){wanted.add("O12_13");wanted.add("O12_32")}
-  for(const name of Object.keys(config))if(wanted.has(name)){
+  const done={},consequence={},active=new Set();
+  const lookup=Object.fromEntries(Object.keys(config).map(n=>[n.toLowerCase()+"Image_eq_one",n]));
+  for(const [name,r] of Object.entries(prior)){
+    assert(config[name]&&r.name===name&&r.index===config[name][0],"invalid prior");
+    done[name]=r;consequence[name.toLowerCase()+"Image_eq_one"]={word:i.substituted[r.index],area:r.area};
+  }
+  function visit(name){
+    if(done[name])return done[name];
+    assert(!active.has(name)&&config[name],"cycle or unknown trace "+name);
+    active.add(name);
     const [index,n]=config[name];
     const files=Array.from({length:n},(_,j)=>get(rotRoot+name+"Trace"+(j+1)+".lean"));
+    for(const file of files)for(const m of file.matchAll(/hrelation := (\w+)/g)){
+      assert(lookup[m[1]],"unknown consequence "+m[1]);visit(lookup[m[1]]);
+    }
     const r=auditTrace(name,files,i,consequence);
-    out.push(r);
-    if(name==="O12_13"||name==="O12_32")consequence[name.toLowerCase()+"Image_eq_one"]={word:i.substituted[index],area:r.area};
+    done[name]=r;consequence[name.toLowerCase()+"Image_eq_one"]={word:i.substituted[index],area:r.area};
+    active.delete(name);return r;
   }
-  return out;
+  for(const name of selected)visit(name);
+  return Object.keys(config).filter(n=>done[n]&&!prior[n]).map(n=>done[n]);
 }
 function checkShears(inputs,source) {
   // These three columns are the exponent vectors of the *literal* nine
