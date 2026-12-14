@@ -129,10 +129,56 @@ function checkShears(inputs,source) {
   });
   return mats;
 }
+
+function checkPresentation(source){
+  const s=source.replace(/\s+/g,"");
+  const required=[
+    "abbrev baseRelXCube : FreeGroup BaseGenerator := bx ^ 3",
+    "abbrev baseRelYCube : FreeGroup BaseGenerator := bY ^ 3",
+    "abbrev baseRelZSq : FreeGroup BaseGenerator := bz ^ 2",
+    "abbrev baseRelXZCube : FreeGroup BaseGenerator := (bx * bz) ^ 3",
+    "abbrev baseRelYZCube : FreeGroup BaseGenerator := (bY * bz) ^ 3",
+    "abbrev baseRelXInvZXY : FreeGroup BaseGenerator := (bx⁻¹ * bz * bx * bY) ^ 2",
+    "abbrev baseRelYInvZYX : FreeGroup BaseGenerator := (bY⁻¹ * bz * bY * bx) ^ 2",
+    "abbrev baseRelXYSix : FreeGroup BaseGenerator := (bx * bY) ^ 6",
+    "abbrev baseRelV12 : FreeGroup BaseGenerator := commutatorWord bv1 bv2",
+    "abbrev baseRelV13 : FreeGroup BaseGenerator := commutatorWord bv1 bv3",
+    "abbrev baseRelV23 : FreeGroup BaseGenerator := commutatorWord bv2 bv3",
+    "def commutatorWord {G : Type*} [Group G] (g h : G) : G := g * h * g⁻¹ * h⁻¹",
+    "def compressedBaseWord (i : BaseGenerator) : FreeGroup BaseGenerator := if i = v1Index then bv1 ^ 2 else if i = v2Index then bv2 ^ 2 else if i = v3Index then bv3 ^ 2 else if i = xIndex then bx else if i = yIndex then bY else bz",
+    "def compressedGeneratorWord (i : BaseGenerator) : FreeGroup Generator := embedBaseWord (compressedBaseWord i)",
+    "def stableRelator (i : BaseGenerator) : FreeGroup Generator := stableWord * vertexLetter i * stableWord⁻¹ * (compressedGeneratorWord i)⁻¹",
+    "abbrev displacedLampWord : FreeGroup Generator := stableWord * lampWord * stableWord⁻¹",
+    "abbrev markedWord : FreeGroup Generator := commutatorWord displacedLampWord (v1Word * displacedLampWord * v1Word⁻¹)",
+    "noncomputable def baseRelators : Finset (FreeGroup BaseGenerator) := [baseRelXCube, baseRelYCube, baseRelZSq, baseRelXZCube, baseRelYZCube, baseRelXInvZXY, baseRelYInvZYX, baseRelXYSix, baseRelV12, baseRelV13, baseRelV23, baseRelXV1, baseRelXV2, baseRelXV3, baseRelYV1, baseRelYV2, baseRelYV3, baseRelZV1, baseRelZV2, baseRelZV3].toFinset",
+    "noncomputable def transportedBaseRelators : Finset (FreeGroup Generator) := baseRelators.image embedBaseWord",
+    "noncomputable def stableRelators : Finset (FreeGroup Generator) := Finset.univ.image stableRelator",
+    "noncomputable def lampRelators : Finset (FreeGroup Generator) := {lampWord ^ 2} ∪ Finset.univ.image (fun i : BaseGenerator ↦ commutatorWord lampWord (vertexLetter i))",
+    "noncomputable def markedRelators : Finset (FreeGroup Generator) := Finset.univ.image (fun i : Generator ↦ commutatorWord markedWord (FreeGroup.of i))",
+    "noncomputable def relators : Finset (FreeGroup Generator) := transportedBaseRelators ∪ stableRelators ∪ lampRelators ∪ markedRelators"
+  ];
+  for(const fragment of required)assert(s.includes(fragment.replace(/\s+/g,"")),"literal presentation contract: "+fragment);
+  return required.length;
+}
+function runReplay(get,selected=Object.keys(config)){
+  const dir="GroupApproximation/Sofic/";
+  const inputs=parseInputs(get(dir+"LiteralP13Presentation.lean"),get(dir+"LiteralBaseP13RotationQuotient.lean"),get(dir+"LiteralBaseRotationRetract.lean"));
+  const source=get(dir+"LiteralNonMFPresentation.lean");
+  const traces=auditAll(get,selected),shears=checkShears(inputs,source),presentation_checks=checkPresentation(source);
+  // Two explicit negative controls.
+  let rejected1=false,rejected2=false;
+  try{
+    const p=rotRoot+"S123Trace1.lean",bad=get(p).replace("0 true","0 false");
+    auditAll(k=>k===p?bad:get(k),["S123"]);
+  }catch(e){rejected1=/free-group atom/.test(String(e))}
+  try{checkPresentation(source.replace("commutatorWord displacedLampWord","commutatorWord lampWord"))}
+  catch(e){rejected2=/presentation contract/.test(String(e))}
+  assert(rejected1&&rejected2,"mutation unexpectedly accepted");
+  return {traces,shears,presentation_checks,negative_controls:["relator inversion","changed marked word"]};
+}
+if(typeof module!=="undefined")module.exports={config,parseInputs,auditTrace,auditAll,checkShears,checkPresentation,runReplay};
 if(typeof module!=="undefined"&&require.main===module){
   const fs=require("fs"),path=require("path"),root=process.argv[2]||".";
   const get=p=>fs.readFileSync(path.join(root,p),"utf8");
-  const chosen=process.argv.slice(3);
-  const i=parseInputs(get("GroupApproximation/Sofic/LiteralP13Presentation.lean"),get("GroupApproximation/Sofic/LiteralBaseP13RotationQuotient.lean"),get("GroupApproximation/Sofic/LiteralBaseRotationRetract.lean"));
-  console.log(JSON.stringify({traces:auditAll(get,chosen.length?chosen:Object.keys(config)),shears:checkShears(i,get("GroupApproximation/Sofic/LiteralNonMFPresentation.lean"))},null,2));
+  console.log(JSON.stringify(runReplay(get),null,2));
 }
