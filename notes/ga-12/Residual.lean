@@ -72,7 +72,13 @@ theorem word_charge_bound (U : Nat → E ≃ₗᵢ[ℝ] E)
         ((w.length * (w.filter fun a => a % 9 == j).length : Nat) : ℝ) * generatorEnergy U x j := by
   have h := GroupApproximation.GA07.word_displacement_sq_le U w x
   rw [wordEval_eq] at h
-  simp_rw [signed_displacement U hInv hperiod] at h
+  have hm : (w.map fun a => ‖U a x - x‖ ^ 2) =
+      (w.map fun a => generatorEnergy U x (a % 9)) := by
+    apply List.map_congr_left
+    intro a ha
+    unfold generatorEnergy
+    rw [signed_displacement U hInv hperiod a x]
+  rw [hm] at h
   have hs := signed_count_sum w (generatorEnergy U x)
   change ‖eval U w x - x‖ ^ 2 ≤
     (w.length : ℝ) * (w.map fun a => generatorEnergy U x (a % 9)).sum at h
