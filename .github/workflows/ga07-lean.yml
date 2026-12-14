@@ -1,0 +1,38 @@
+name: GA-07 analytic Lean bridge
+on:
+  push:
+    branches: ['research/ga-07']
+    paths: ['notes/ga-07/**', '.github/workflows/ga07-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install pinned elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache and build axiom guard only
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build GroupApproximation.Meta.AxiomGuard
+      - name: Elaborate analytic bridge with axiom gates
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true notes/ga-07/Analytic.lean 2>&1 | tee "$RUNNER_TEMP/ga07-analytic.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga07-lean-log
+          path: ${{ runner.temp }}/ga07-analytic.log
+          if-no-files-found: warn
