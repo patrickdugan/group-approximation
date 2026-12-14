@@ -13,7 +13,7 @@ function verify(traceRows,ga02) {
   check("P13 small-defect condition",K*1000000n<=D);
   // g >= 1/400 and 1/500 lies in the excluded band when K delta<=1e-6.
   check("rotation Hodge floor",(gap*1000000n-275n*den)*400n>=den*1000000n);
-  check("rotation spectral gap", (100n*1000000000000n)>13n*500n*400n); // t=1/500, g-t>=1/2000
+  check("rotation spectral gap", 1000000000000n>13n*500n*2000n); // t=1/500, g-t>=1/2000
   // ell_R=beta^2/h_R <=6500(K delta)^2 <100^2(K delta)^2.
   check("rotation low-band generator displacement",13n*500n<=100n**2n);
   check("rotation fixed projection distance",23n**2n>=500n);
