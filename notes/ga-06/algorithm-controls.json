@@ -1,0 +1,1 @@
+{"status": "PASS", "brute_force_transport_cases": 64, "dijkstra_source_checks": 384, "predecessor_path_checks": 2304, "greedy_traps": 1, "zero_mass_cases": 1}

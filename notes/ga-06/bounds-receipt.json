@@ -1,0 +1,40 @@
+{
+  "status": "PASS_GA06_BOUNDS",
+  "tests": {
+    "transport certificate": true,
+    "exact gap floor": true,
+    "exact rewrite bound": true,
+    "valid band endpoints": true,
+    "low endpoint separation": true,
+    "high endpoint separation": true,
+    "rounding sign": true,
+    "polar correction": true,
+    "corner inflation": true,
+    "marked word inflation": true,
+    "tuple bound": true,
+    "negative corner contradiction": true
+  },
+  "negative_controls": [
+    "larger eta",
+    "excess rewrite budget"
+  ],
+  "bounds": {
+    "eta": "1/12000000000",
+    "eta_decimal": 8.333333333333333e-11,
+    "adjoint_delta": "3/125000000",
+    "spectral_gap": "43/250",
+    "rewrite_ceiling": 100000,
+    "low_band_ceiling": "961/62500",
+    "high_band_floor": "1521/10000",
+    "mark_multiplier": "18/5",
+    "corner_relator_inflation": 144,
+    "adjoint_inflation": 288,
+    "low_endpoint_margin": "32229/3906250000",
+    "high_endpoint_margin": "62679/100000000",
+    "negative_corner_distance_sq_upper": "11575366303081/5941406250000",
+    "negative_corner_distance_sq_lower": "23999999929/12000000000",
+    "distance_sq_upper_decimal": 1.9482536315507797,
+    "distance_sq_lower_decimal": 1.9999999940833333
+  },
+  "transport_factor_sha256": "b3fed3aca65600a57d9db24c4a104e32b4d8625a3f89f780e58278413d147a3c"
+}
