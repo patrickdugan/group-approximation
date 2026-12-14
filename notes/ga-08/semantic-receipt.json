@@ -1,0 +1,14 @@
+{
+  "status": "PASS_GA08_SEMANTIC",
+  "tested_commit": "28a510c060694799cdfd4db653bb1f37e7155aa2",
+  "run": 49308073613,
+  "job": 151717839486,
+  "axiom_gates": [
+    "2026-12-14T14:24:51.5485694Z 'GA08.Ledger.checked_balance' depends on axioms: [propext, Quot.sound]",
+    "2026-12-14T14:24:51.5492733Z 'GA08.Ledger.checked_root' depends on axioms: [propext]",
+    "2026-12-14T14:24:51.5493578Z 'GA08.Ledger.checked_arc_range' depends on axioms: [propext, Quot.sound]",
+    "2026-12-14T14:24:51.5494249Z 'GA08.Ledger.checked_flow_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-14T14:24:51.5494866Z 'GA08.Ledger.checked_flow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "general checked flow soundness conditional on pairwise vector distance inequalities"
+}
