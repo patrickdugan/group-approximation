@@ -15,7 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      GA02_OUT: ${{ runner.temp }}/ga02
       LEAN4EXPORT_SHA: 4e7915201d3f9f04470d9eae002fa695f7cdc589
       NANODA_SHA: 418320295890faed83a96fd97907b12a3b6728c2
       COMPARATOR_SHA: 865edc14486c3388e9225daa971da8e157488c3e
@@ -28,6 +27,7 @@ jobs:
           set -euo pipefail
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "GA02_OUT=$RUNNER_TEMP/ga02" >> "$GITHUB_ENV"
       - name: Independent arithmetic, selected build, axiom and statement audit
         run: bash notes/ga-02/run-isolated.sh
       - name: Build pinned independent tools
