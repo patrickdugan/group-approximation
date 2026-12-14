@@ -44,7 +44,7 @@ theorem imageAt_inv_small (a : Nat) (ha : a < 18) :
 theorem imageAt_inv (a : Nat) :
     imageAt (invLetter a) = invWord (imageAt a) := by
   have hi : invLetter a = invLetter (a % 18) := by unfold invLetter; omega
-  have hx : imageAt a = imageAt (a % 18) := by simp [imageAt, Nat.mod_mod]
+  have hx : imageAt a = imageAt (a % 18) := by simp [imageAt]
   rw [hi, hx]
   exact imageAt_inv_small (a % 18) (Nat.mod_lt _ (by decide))
 
@@ -207,7 +207,7 @@ def originalLetter (a : Nat) : FreeGroup BaseGenerator :=
 theorem originalLetter_mod (a : Nat) :
     originalLetter (a % 18) = originalLetter a := by
   have h9 : a % 18 % 9 = a % 9 := by omega
-  simp [originalLetter, h9, Nat.mod_mod]
+  simp [originalLetter, h9]
 
 theorem originalLetter_inverse_small (a : Nat) (ha : a < 18) :
     originalLetter (invLetter a) = (originalLetter a)⁻¹ := by
