@@ -1,0 +1,111 @@
+{
+  "status": "PASS_GA10_SOURCE_BOUND_PATH_EXPORT",
+  "base": "728d8c629b090725f836f8d703ab71c146eaa944",
+  "export_tested_commit": "a8281b49ef36c13033128d01b9e5e6239a94d80e",
+  "source_blobs": {
+    "PathKernel.lean": "71a3f68c3f886f1cc5f5a6f5f9fcdef6e6663d21",
+    "PathSoundness.lean": "83a67a40b4bb7f678b618901a3853db4bf00aae1",
+    "export_paths.py": "458803e17ebada45e6c9384fbf12a61418fae543",
+    "compile-paths.sh": "adc55485ce6c99c32ca861b03e07b2aefc08dfc1"
+  },
+  "run": 49330235483,
+  "export_step": "success",
+  "arcs": 29905,
+  "classes": 21591,
+  "primitive_relators": 88,
+  "exact_weighted_cost_numerator": "493077219295520205",
+  "denominator": "5000000000000",
+  "kernel_jobs": [
+    {
+      "name": "pilot",
+      "id": 151797068613,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan and numeric runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Export and verify explicit word witnesses",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Kernel pilot",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "soundness_tested_commit": "79ea838beddd8ea3d7719fc33a43abdc433dc1bd",
+  "soundness_run": 49330766245,
+  "soundness_jobs": [
+    {
+      "name": "soundness",
+      "id": 151798963269,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare Lean dependencies",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Check pointwise path soundness",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "scope": "External exact explicit witness generation passed. Concrete kernel and analytic soundness are independently gated."
+}
