@@ -144,8 +144,22 @@ function audit(s) {
     mutated[pc[a][z]]-=Q[0][0][a]*Q[0][0][z]-olda*oldz;
   }
   assert(mutated.reduce((a,z)=>a+abs(z),0n)!==expected[0][0],"mutated gram factor accepted");
+  // All 78 Fox entries must replay before deriving a uniform perturbation bound.
+  assert(foxPassed===78,"Fox boundary incomplete");
+  const schur=a=>[Math.max(...a.map(r=>r.reduce((x,y)=>x+y,0))),Math.max(...Array.from({length:6},(_,i)=>a.reduce((t,r)=>t+r[i],0)))];
+  const [bRow,bCol]=schur(b.map(r=>r.map(a=>a.reduce((t,v)=>t+Math.abs(v),0))));
+  const [fRow,fCol]=schur(foxArea);
+  const weightedMax=max([...weightedRows,...weightedCols]);
+  // Product constant <94.1 and cross term <180.7 => C=275.
+  assert(10n*weightedMax<941n*n,"product defect bound");
+  assert(4n*BigInt(bRow*bCol*fRow*fCol)*100n<1807n*1807n,"Fox cross bound");
+  const C=275n;
+  assert(gap*100000n>(C+8n)*n,"positive split at epsilon=1e-5");
+  assert(6n*217n*217n*n<=gap*100000000n,"rotation 0.0217");
+  assert(52n*52n*(10000n*10000n+4n*20217n*20217n)<=217n*217n*100000000n,"affine 0.0052");
   const gm=Number(gap)/Number(n),krot=Math.sqrt(gm/6),kbase=1/Math.sqrt(1/krot**2+4*(1+2/krot)**2);
-  return {status:"EXACT_P13_ARITHMETIC_AND_WORD_REPLAY_PASS",relators:13,gram_entries:102*6*22,residual_coefficients:6*6*293,residual_blocks:36,free_group_chunks:chunkWords.size,normal_closure_reductions:allReductions.length,relator_atoms:atomCount,support_pairs:484,nontrivial_support_pairs:nontrivial,max_product_area:Math.max(...area.flat()),fox_entries_passed:foxPassed,fox_entries_total:78,fox_failures:foxFailures,fox_area:foxArea,product_area:area,weighted_product_defect_numerator:max([...weightedRows,...weightedCols]).toString(),residual_bound_numerator:rmax.toString(),gap_numerator:gap.toString(),denominator:n.toString(),row_sums:row.map(String),column_sums:col.map(String),gap:gm,k_rot_spectral:krot,k_base_orthogonal:kbase,certified_rational_lower_bounds:{rotation:"21/1000",affine:"4/1000"},negative_controls:["inverted relator atom rejected","perturbed Gram entry rejected"],inverted_atom_control:negativeAtom};
+  const bands=[1e-6,1e-5].map(epsilon=>{const g=gm-275*epsilon,beta=Math.sqrt(13)*epsilon,d=Math.sqrt(g*g-4*beta*beta),low=2*beta*beta/(g+d),high=(g+d)/2;return {epsilon,g,beta,low,high,low_band_generator_displacement:Math.sqrt(low)};});
+  return {status:"EXACT_P13_ARITHMETIC_AND_WORD_REPLAY_PASS",relators:13,gram_entries:102*6*22,residual_coefficients:6*6*293,residual_blocks:36,free_group_chunks:chunkWords.size,normal_closure_reductions:allReductions.length,relator_atoms:atomCount,support_pairs:484,nontrivial_support_pairs:nontrivial,max_product_area:Math.max(...area.flat()),fox_entries_passed:foxPassed,fox_entries_total:78,fox_failures:foxFailures,fox_area:foxArea,product_area:area,weighted_product_defect_numerator:max([...weightedRows,...weightedCols]).toString(),residual_bound_numerator:rmax.toString(),gap_numerator:gap.toString(),denominator:n.toString(),row_sums:row.map(String),column_sums:col.map(String),gap:gm,k_rot_spectral:krot,k_base_orthogonal:kbase,certified_rational_lower_bounds:{rotation:"217/10000",affine:"52/10000"},fox_schur:{coordinate_row:bRow,coordinate_column:bCol,difference_area_row:fRow,difference_area_column:fCol},robust_p13:{coefficient:275,uniform_relator_defect_max:0.00001,bands},negative_controls:["inverted relator atom rejected","perturbed Gram entry rejected"],inverted_atom_control:negativeAtom};
 }
 if (typeof module !== 'undefined' && require.main === module) {
   const fs=require('fs'),path=require('path');

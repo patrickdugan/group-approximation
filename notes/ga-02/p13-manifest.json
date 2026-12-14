@@ -694,13 +694,47 @@
     "k_rot_spectral": 0.021729056383978113,
     "k_base_orthogonal": 0.0052167102497855285,
     "certified_rational_lower_bounds": {
-      "rotation": "21/1000",
-      "affine": "4/1000"
+      "rotation": "217/10000",
+      "affine": "52/10000"
+    },
+    "fox_schur": {
+      "coordinate_row": 12,
+      "coordinate_column": 17,
+      "difference_area_row": 5,
+      "difference_area_column": 8
+    },
+    "robust_p13": {
+      "coefficient": 275,
+      "uniform_relator_defect_max": 0.00001,
+      "bands": [
+        {
+          "epsilon": 0.000001,
+          "g": 0.0025579113480286,
+          "beta": 0.0000036055512754639888,
+          "low": 5.082281619965317e-9,
+          "high": 0.00255790626574698,
+          "low_band_generator_displacement": 0.00007129012287803491
+        },
+        {
+          "epsilon": 0.00001,
+          "g": 0.00008291134802859961,
+          "beta": 0.000036055512754639895,
+          "low": 0.000020996619588938597,
+          "high": 0.00006191472843966101,
+          "low_band_generator_displacement": 0.004582206847026725
+        }
+      ]
     },
     "negative_controls": [
       "inverted relator atom rejected",
       "perturbed Gram entry rejected"
     ],
     "inverted_atom_control": "0:0"
+  },
+  "verification": {
+    "js": "PASS: independent V8 replay, exact integers/free-group words",
+    "lean": "NOT_RUN: local Lean/Lake absent and GitHub DNS blocked",
+    "ci": "unexecuted at publication",
+    "prior_ga01": "https://github.com/patrickdugan/hybrid-notebook/tree/28bd455f61b5f130fb1cc1997e7cebbc2ac25bf2/research/ga-01"
   }
 }
