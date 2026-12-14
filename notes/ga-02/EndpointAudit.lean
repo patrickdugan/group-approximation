@@ -1,0 +1,9 @@
+import Palomar.Solution
+import GroupApproximation.Meta.AxiomGuard
+
+-- Audit the selected proposition in the solution environment.
+#audit_closed_axioms ExplicitNonMF.explicit_sofic_not_MF
+#audit_axioms GroupApproximation.LiteralNonMFEndpoint.literal_mark_normMFInvisible
+#audit_closed_axioms GroupApproximation.LiteralSoficAssembly.markedGroup_isSofic
+#audit_closed_axioms GroupApproximation.LiteralNonMFLinearWitness.literal_mark_ne_one
+#audit_closed_axioms GroupApproximation.LiteralBaseP13PropertyTBridge.base_hasKazhdanPropertyT
