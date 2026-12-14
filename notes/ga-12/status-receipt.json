@@ -1,0 +1,57 @@
+{
+  "status": "GA12_PROOF_SOURCE_SUBMITTED",
+  "parent": "7da55cd1c7bfa9654beb93ad4bed83723d799f34",
+  "tested_commit": "4ccd08b16921bd935ea496a407bb0db03b5ad339",
+  "source_blobs": {
+    "Aggregate.lean": "1bad6782ff8a9119f3869240f36c7c65aacbb362",
+    "Residual.lean": "e5682c7a0937b4eaaa4eb040ed99771a87ce8218",
+    "ga12-aggregate.yml": "8f8852e9cf175ac83275686dd6d9fb07f0041061"
+  },
+  "run": 49394717601,
+  "jobs": [
+    {
+      "id": 152028058103,
+      "name": "aggregate",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned elan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare original presentation and source-bound table",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Check global transport and residual soundness",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "scope": "New aggregate and residual theorem source, not yet qualified unless the new CI concludes successfully. Concrete batch binding and full Gram/SOS evaluation identity remain open."
+}

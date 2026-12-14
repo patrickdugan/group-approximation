@@ -1,0 +1,63 @@
+name: GA-12 concrete global ledger
+on:
+  push:
+    branches: ['research/ga-12']
+    paths: ['notes/ga-12/export_concrete.py','notes/ga-12/compile-concrete.sh','notes/ga-12/Aggregate.lean','.github/workflows/ga12-concrete.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  concrete:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install pinned elan and numeric runtime
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/ga12-venv"
+          "$RUNNER_TEMP/ga12-venv/bin/python" -m pip install --only-binary=:all: numpy==2.3.5
+          echo "$RUNNER_TEMP/ga12-venv/bin" >> "$GITHUB_PATH"
+      - name: Regenerate source-bound ledger and path data
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ga12-concrete"
+          node notes/ga-08/gram-check.js .
+          python3 notes/ga-08/export_ledger.py "$d"
+          python3 notes/ga-10/export_paths.py "$d"
+          python3 notes/ga-12/export_concrete.py "$d"
+          node notes/ga-11/export_primitives.js . "$d"
+          mkdir -p "$d/GA09"
+          cp notes/ga-08/Semantic.lean "$d/GA08/"
+          cp notes/ga-09/{GramKernel,GramSoundness}.lean "$d/GA09/"
+          cp notes/ga-10/PathSoundness.lean "$d/GA10/"
+          cp notes/ga-11/{Primitive,FlowBridge}.lean "$d/GA11/"
+          cp notes/ga-12/Aggregate.lean "$d/GA12/"
+      - name: Prepare original presentation and axiom guard
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build GroupApproximation.Sofic.LiteralNonMFPresentation GroupApproximation.Meta.AxiomGuard
+      - name: Check concrete batch assembly
+        run: |
+          set -euo pipefail
+          lake env bash notes/ga-12/compile-concrete.sh "$RUNNER_TEMP/ga12-concrete" 2>&1 | tee "$RUNNER_TEMP/ga12-concrete.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga12-concrete
+          path: |
+            ${{ runner.temp }}/ga12-concrete/GA12/Bound*.lean
+            ${{ runner.temp }}/ga12-concrete/GA12/Concrete.lean
+            ${{ runner.temp }}/ga12-concrete/ga12-concrete-export.json
+            ${{ runner.temp }}/ga12-concrete.log
+          if-no-files-found: warn
