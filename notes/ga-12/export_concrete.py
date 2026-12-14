@@ -47,7 +47,12 @@ def main():
     m8 = read_manifest(out, "GA08", "notes/ga-08/gram-bound-export-receipt.json")
     m10 = read_manifest(out, "GA10", "notes/ga-10/final-export-receipt.json")
     assert m8["summary"] == EXPECTED
-    assert m8["shards"] == m10["shards"] and len(m8["shards"]) == 43
+    # GA08 records the ordered names, GA10 records the shard count.
+    names = [f"Shard{i:03d}" for i in range(43)]
+    assert m8["shards"] == names and m10["shards"] == len(names)
+    for manifest in (m8, m10):
+        assert sorted(n[:-5] for n in manifest["files"]
+                      if re.fullmatch(r"Shard\d{3}\.lean", n)) == names
     assert m8["batches"] == m10["batches"] == 675
     assert m8["raw_sha256"] == m10["raw_sha256"]
     assert m10["stats"]["weighted_cost"] == EXPECTED[4]
