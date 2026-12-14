@@ -1,0 +1,15 @@
+{
+  "status": "PASS_PRIMITIVE_FREE_WORD_EXPORT",
+  "original_relators": 20,
+  "primitive_relators": 88,
+  "rotation_relators": 13,
+  "translation_commutators": 3,
+  "signed_shears": 72,
+  "direct": 454,
+  "derived": 12,
+  "rotation_atoms": 893,
+  "shear_atoms": 2448,
+  "total_atoms": 3344,
+  "max_atoms": 219,
+  "negative_controls": 2
+}
