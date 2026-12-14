@@ -48,3 +48,10 @@ For a fresh concrete replay:
     python3 notes/ga-12/export_concrete.py /tmp/ga12-concrete
 
 The branch workflow ga12-concrete.yml prepares the remaining inherited sources, builds the actual literal presentation and checks the new modules. Its pilot checks the first shard before attempting all 43. The final SOS evaluation identity still requires the Gram-term roster to be assembled with these exact same raw ledger declarations. Spectral/corner work is still outstanding. No new numerical threshold or factor was introduced.
+
+
+## Successful residual qualification and concrete manifest repair
+
+Run 49396705672 passed all twenty GA12 Aggregate and Residual axiom gates with warning-as-error enabled. The complete signed-word estimate, global residual charge bound, scaled raw polynomial lower bound and conditional SOS gap theorem are now kernel checked. The final log and source blob identifiers are recorded in aggregate-kernel-receipt.json.
+
+The first concrete run 49397068419 regenerated both inherited certificates and matched all 92 generated source hashes. Its exporter then stopped at a manifest metadata mismatch: GA08 stores an ordered list of shard names, whereas GA10 stores the integer count. Commit 182e00185538ae38d23d93aec0b2646dea3b43ee fixes the schema mismatch and checks the exact roster of all 43 names in both hash manifests. This preserves all numerical values and inherited data. Corrected concrete run 49399011165 remains a separate qualification. No complete concrete theorem is claimed until that run passes.

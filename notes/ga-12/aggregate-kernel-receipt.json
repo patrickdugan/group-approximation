@@ -1,0 +1,35 @@
+{
+  "status": "PASS_GA12_AGGREGATE_RESIDUAL",
+  "tested_commit": "08c6da3bd9e53972d5a833c16608c0954e5273a5",
+  "run": 49396705672,
+  "job": 152035137504,
+  "artifact": 16810318422,
+  "artifact_digest": "sha256:e6c9e409d5c4f2bd5739604ec0552ef03822dc4b9ed3e74a52fe5b5d6f833b04",
+  "axiom_gates": [
+    "'GA12.Aggregate.batch_class_certificate' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.ledger_class_certificate' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.bundle_cost' depends on axioms: [propext]",
+    "'GA12.Aggregate.bundle_aug' depends on axioms: [propext]",
+    "'GA12.Aggregate.bundle_charge' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.gate_cost' depends on axioms: [propext]",
+    "'GA12.Aggregate.gate_aug' depends on axioms: [propext]",
+    "'GA12.Aggregate.gate_charge' depends on axioms: [propext, Quot.sound]",
+    "'GA12.Aggregate.total_transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Aggregate.literal_ledger_transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.affineU_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.signed_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.signed_count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.word_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.class_residual_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.total_residual_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.literal_ledger_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.literal_ledger_quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'GA12.Residual.literal_ledger_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "source_blobs": {
+    "Aggregate.lean": "1bad6782ff8a9119f3869240f36c7c65aacbb362",
+    "Residual.lean": "4fce9e3a60a50f0e5b2c5c5a54f6d52044085787"
+  },
+  "scope": "General aggregate, residual, and conditional SOS gap theorems passed. Concrete binding and Gram identity remain separate."
+}
