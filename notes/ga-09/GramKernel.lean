@@ -76,8 +76,21 @@ def checkBatch (support : Array Word) (g : Array (Array Int))
 def batchRoster (ids : List (List (List Nat))) : List Nat :=
   ids.flatten.flatten
 
+/-- Stable binary radix partition. Unlike the well-founded mergeSort,
+this uses only structurally recursive list functions and Nat arithmetic,
+so closed certificate checks can reduce in the kernel. -/
+def radixPass (xs : List Nat) (d : Nat) : List Nat :=
+  let p := fun n => n / d % 2 == 0
+  xs.filter p ++ xs.filter (fun n => !(p n))
+
+/-- All term IDs are < 2^16. The permutation property holds for every
+input, independently of that range. -/
+def rosterSort (xs : List Nat) : List Nat :=
+  [1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384,32768].foldl
+    radixPass xs
+
 def rosterBucket (start count : Nat) (ids : List (List Nat)) : Bool :=
-  decide (ids.flatten.mergeSort = (List.range count).map (start + ·))
+  decide (rosterSort ids.flatten = (List.range count).map (start + ·))
 
 def testSupport : Array Word := #[[], [0]]
 def testGram : Array (Array Int) := #[#[2, -2], #[2]]

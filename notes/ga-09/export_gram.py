@@ -131,7 +131,7 @@ def raw_shard(folder,idx,groups,term_ids):
         lines += [f"def {name} : List Nat := {arr(map(str,ids))}"]
     lines += [f"def roster : List Nat := ({arr('batchRoster '+n for n in names)} : List (List Nat)).flatten",
               f"def buckets : List (List Nat) := {arr(bucket_names)}",
-              "theorem roster_eq : roster.mergeSort = buckets.flatten := by decide +kernel"]
+              "theorem roster_eq : rosterSort roster = buckets.flatten := by decide +kernel"]
     write(folder,ns,footer(lines,ns,["shardChecked","roster_eq"]))
     return ns,len(names)
 
