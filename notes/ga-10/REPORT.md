@@ -48,3 +48,7 @@ The GA-06 conventional threshold, eta <= 1/12000000000 with multiplier 18/5, rem
     lake env bash notes/ga-10/compile-paths.sh /tmp/ga10 full
 
 The separate ga10-soundness.yml workflow verifies the analytic bridge with the existing Gram semantic source. No new factor search, stronger threshold claim or adaptive quantum-memory conclusion was undertaken.
+
+## Final qualification
+
+PASS_GA10_FULL_KERNEL was observed in the completed full kernel job 151800390937 (run 49330235483). All 55 explicit ga-10 kernel axiom gates passed (157 including inherited gates). The separate general semantic workflow passed all 9 of its own theorem gates. The complete generated-file hash manifest and CI receipt are committed here. Complete concrete path checks against 88 costed primitive relators plus pointwise path semantics. Primitive defect assumptions remain explicit.
