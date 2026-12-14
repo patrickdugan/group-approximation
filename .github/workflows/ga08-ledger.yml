@@ -1,0 +1,66 @@
+name: GA-08 integer ledger kernel
+on:
+  push:
+    branches: ['research/ga-08']
+    paths: ['notes/ga-08/**', '.github/workflows/ga08-ledger.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /notes/ga-02/
+            /notes/ga-03/
+            /notes/ga-04/
+            /notes/ga-05/
+            /notes/ga-06/
+            /notes/ga-07/
+            /notes/ga-08/
+            /GroupApproximation/Meta/AxiomGuard.lean
+            /GroupApproximation/Sofic/LiteralP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13*.lean
+            /GroupApproximation/Sofic/LiteralBaseP13RotationReplay/
+            /GroupApproximation/Sofic/LiteralBaseRotationRetract.lean
+            /GroupApproximation/Sofic/LiteralNonMFPresentation.lean
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+      - name: Install pinned elan and numeric runtime
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/ga08-venv"
+          "$RUNNER_TEMP/ga08-venv/bin/python" -m pip install --only-binary=:all: numpy==2.3.5
+          echo "$RUNNER_TEMP/ga08-venv/bin" >> "$GITHUB_PATH"
+      - name: Bind export to parent certificate
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          bash notes/ga-06/run.sh "$RUNNER_TEMP/ga06"
+          python3 notes/ga-08/export_ledger.py "$RUNNER_TEMP/ga08"
+      - name: Build axiom guard and check every shard
+        run: |
+          set -euo pipefail
+          lake build GroupApproximation.Meta.AxiomGuard
+          lake env bash notes/ga-08/compile-ledger.sh "$RUNNER_TEMP/ga08" 2>&1 | tee "$RUNNER_TEMP/ga08-ledger.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga08-ledger
+          path: |
+            ${{ runner.temp }}/ga08/export-receipt.json
+            ${{ runner.temp }}/ga08/GA08/*.lean
+            ${{ runner.temp }}/ga08-ledger.log
+          if-no-files-found: warn
