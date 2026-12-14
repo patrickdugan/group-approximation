@@ -31,7 +31,7 @@ gram-check.js separately reconstructs the raw polynomial using arbitrary precisi
 
     73c1c475453ae5197c4428420406ffbea5b2840761462da6217520bbd25b0abd
 
-This independent BigInt execution passed; the exact source-bound Python export in the strengthened ledger workflow (run 49307985208, tested commit 0454113fd134748535d7321d5a7f9088690492a7) also passed the Gram binding step, which compares every raw coefficient via the canonical digest. The subsequent repeated full Lean compilation was in progress at the time of this receipt. The original complete ledger kernel replay is already successful.
+This independent BigInt execution passed; the exact source-bound Python export in the strengthened ledger workflow (run 49307985208, tested commit 0454113fd134748535d7321d5a7f9088690492a7) also passed the Gram binding step, which compares every raw coefficient via the canonical digest. The repeated full Lean compilation has also completed successfully. All 46 generated Lean source hashes match the first run exactly. The second run verifies the complete ledger together with the independent Gram digest binding; see final-gram-bound-receipt.json.
 
 ## Scope and next gate
 
