@@ -2,7 +2,7 @@ name: GA-11 literal primitive defect certificate
 on:
   push:
     branches: ['research/ga-11']
-    paths: ['notes/ga-11/Primitive.lean','notes/ga-11/export_primitives.js','notes/ga-11/PrimitiveData.lean','notes/ga-11/PrimitiveTable.lean','.github/workflows/ga11-primitive.yml']
+    paths: ['notes/ga-11/Primitive.lean','notes/ga-11/FlowBridge.lean','notes/ga-11/export_primitives.js','notes/ga-11/PrimitiveData.lean','notes/ga-11/PrimitiveTable.lean','.github/workflows/ga11-primitive.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,14 +36,14 @@ jobs:
           set -euo pipefail
           d="$RUNNER_TEMP/ga11"
           mkdir -p "$d/GA08" "$d/GA09"
-          cp notes/ga-08/LedgerKernel.lean "$d/GA08/"
+          cp notes/ga-08/{LedgerKernel,Semantic}.lean "$d/GA08/"
           cp notes/ga-09/{GramKernel,GramSoundness}.lean "$d/GA09/"
           cp notes/ga-10/{PathKernel,PathSoundness}.lean "$d/GA10/"
-          cp notes/ga-11/Primitive.lean "$d/GA11/"
+          cp notes/ga-11/{Primitive,FlowBridge}.lean "$d/GA11/"
           lake env bash -c 'set -euo pipefail
             cd "$RUNNER_TEMP/ga11"
             export LEAN_PATH="$PWD:$LEAN_PATH"
-            for f in GA08/LedgerKernel.lean GA09/GramKernel.lean GA09/GramSoundness.lean GA10/PathKernel.lean GA10/PathSoundness.lean GA10/Table.lean GA11/Data.lean GA11/Primitive.lean; do
+            for f in GA08/LedgerKernel.lean GA08/Semantic.lean GA09/GramKernel.lean GA09/GramSoundness.lean GA10/PathKernel.lean GA10/PathSoundness.lean GA10/Table.lean GA11/Data.lean GA11/Primitive.lean GA11/FlowBridge.lean; do
               echo "CHECK $f"
               lean -DwarningAsError=true -o "${f%.lean}.olean" "$f"
             done
