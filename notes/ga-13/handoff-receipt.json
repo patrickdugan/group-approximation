@@ -1,0 +1,262 @@
+{
+  "status": "PARTIAL_VERIFIED_TERM_AND_GRID_ASSEMBLY",
+  "source_commit": "e0ded212ec8893d72b920bccba23e2a7e09d5933",
+  "source_blobs": {
+    "TermAssembly.lean": "aa8e5c72d26439e4a739831613997bb8b2aa5c41",
+    "RosterGrid.lean": "05d9b183ba26c32df5dff553aa440c2accbe1258",
+    "SOSIdentity.lean": "5c6479f3903aec30250380ca47bd030399543241",
+    "export_roster.py": "214bb799b8fa8b7f32aada5362a7988dea75dee1",
+    "inherited-ga09-export.json": "a7f6141dcca233271a5194d8d75696e6d1466fbe",
+    "sos-controls.js": "14220ec49a09bd0085d5b397d668233d44cb9126",
+    "sos-controls-receipt.json": "8eab28ed10a6a2633d46fc3c6ad3f1c91d5437f6"
+  },
+  "ga12_aggregate": {
+    "run": 49396705672,
+    "status": "PASS_20_GATES"
+  },
+  "ga12_concrete": {
+    "run": 49399011165,
+    "job": 152043333242,
+    "wrapper_shards": 43,
+    "wrapper_axiom_gates": 86,
+    "global_module": "CANCELLED_AT_JOB_TIMEOUT",
+    "axiom_reports": [
+      "'GA12.Bound000.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound000.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound001.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound001.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound002.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound002.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound004.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound004.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound003.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound003.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound005.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound005.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound006.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound006.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound007.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound007.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound008.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound008.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound009.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound009.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound010.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound010.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound011.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound011.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound012.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound012.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound013.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound013.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound014.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound014.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound015.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound015.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound016.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound016.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound017.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound017.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound018.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound018.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound019.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound019.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound020.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound020.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound021.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound021.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound022.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound022.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound023.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound023.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound024.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound024.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound025.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound025.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound026.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound026.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound027.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound027.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound028.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound028.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound029.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound029.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound030.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound030.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound031.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound031.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound032.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound032.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound033.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound033.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound034.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound034.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound035.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound035.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound036.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound036.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound037.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound037.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound038.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound038.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound039.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound039.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound040.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound040.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound041.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound041.summaries_eq' depends on axioms: [propext]",
+      "'GA12.Bound042.batchesChecked' depends on axioms: [propext]",
+      "'GA12.Bound042.summaries_eq' depends on axioms: [propext]"
+    ]
+  },
+  "term_assembly": {
+    "run": 49472913450,
+    "job": 152297458432,
+    "status": "PASS",
+    "axiom_reports": [
+      "'GA13.TermAssembly.checked_coefficient_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.TermAssembly.rowsEval_cons' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.TermAssembly.checked_class_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.TermAssembly.checked_batch_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.TermAssembly.rawSum_append' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.TermAssembly.radixPass_perm' depends on axioms: [propext]",
+      "'GA13.TermAssembly.rosterSort_perm' depends on axioms: [propext]",
+      "'GA13.TermAssembly.checked_bucket_perm' depends on axioms: [propext]",
+      "'GA13.TermAssembly.evalIds_perm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.TermAssembly.checked_batch_roster_eval' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "grid": {
+    "run": 49473251266,
+    "job": 152298564786,
+    "status": "PASS_4_GATES",
+    "axiom_reports": [
+      "'GA13.RosterGrid.grid_roster_perm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.RosterGrid.checked_shard_perm' depends on axioms: [propext]",
+      "'GA13.RosterGrid.checked_column_range' depends on axioms: [propext]",
+      "'GA13.RosterGrid.chunkRanges_flatten' depends on axioms: [propext]"
+    ]
+  },
+  "sos": {
+    "first_run": 49473251266,
+    "status": "FIRST_ATTEMPT_FAILED",
+    "clean_prefix_gates": [
+      "'GA13.SOSIdentity.rectangular_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.SOSIdentity.S_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GA13.SOSIdentity.inner_evalIds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "repaired_run": 49473851700,
+    "jobs": [
+      {
+        "id": 152300547191,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install pinned elan",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare original presentation and source-bound table",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Check term allocation and roster soundness",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
+  },
+  "concrete_roster": {
+    "run": 49473536273,
+    "source_export": "PASS",
+    "shards": 43,
+    "buckets": 58,
+    "cells": 2494,
+    "terms": 58424,
+    "jobs": [
+      {
+        "id": 152299504861,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify inherited hashes and generate concrete roster",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install pinned elan and prepare original presentation",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Qualify semantic bridge and inherited Gram files",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Check concrete global roster",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Run actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
+  },
+  "exact_controls": {
+    "status": "PASS",
+    "signed_permutation_trials": 8,
+    "roster_duplicate_omission_rejected": 1
+  },
+  "scope": "General coefficient and grid semantics verified; concrete global roster and SOS identity are not yet qualified. All inherited data unchanged."
+}
