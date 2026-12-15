@@ -24,7 +24,7 @@ theorem evalIds_append (U : Nat → E ≃ₗᵢ[ℝ] E) (s : Array Word)
   simp [evalIds, List.sum_append]
 
 private theorem sum_integer_smul (coeff : List Int) (v : E) :
-    (coeff.map fun a => (a : ℝ) • v).sum = (coeff.sum : ℝ) • v := by
+    (coeff.map fun a : Int => (a : ℝ) • v).sum = (coeff.sum : ℝ) • v := by
   induction coeff with
   | nil => simp
   | cons a cs ih =>
@@ -37,7 +37,7 @@ theorem checked_coefficient_eval (U : Nat → E ≃ₗᵢ[ℝ] E) (s : Array Wor
     (h : checkCoefficient s g w r ids = true) :
     evalIds U s g x ids = (r : ℝ) • eval U w x := by
   have hm : ids.map (termVector U s g x) =
-      (ids.map fun k => (term s g k).2).map (fun a => (a : ℝ) • eval U w x) := by
+      (ids.map fun k => (term s g k).2).map (fun a : Int => (a : ℝ) • eval U w x) := by
     rw [List.map_map]
     apply List.map_congr_left
     intro k hk
