@@ -1,6 +1,6 @@
 # GA-14 closeout goal
 
-Resume the group-approximation fork at https://github.com/patrickdugan/group-approximation/tree/e0ded212ec8893d72b920bccba23e2a7e09d5933/notes/ga-13 (research/ga-13; the subsequent report-only commit contains the handoff and status receipts). Read AGENTS.md wherever present. Use Lean 4.32.0, the pinned Mathlib revision, and the existing classical axiom guard. The user has authorized shareable research branch commits and draft PR updates. Keep all data public/synthetic; do not merge upstream.
+Resume the group-approximation fork at https://github.com/patrickdugan/group-approximation/tree/9f8d29ca705e0bf3d7cf1d71adbb7c45fda76a37/notes/ga-13 (research/ga-13; the subsequent report-only commit contains the handoff and status receipts). Read AGENTS.md wherever present. Use Lean 4.32.0, the pinned Mathlib revision, and the existing classical axiom guard. The user has authorized shareable research branch commits and draft PR updates. Keep all data public/synthetic; do not merge upstream.
 
 ## Evidence to start from
 
@@ -25,3 +25,8 @@ For the literal original presentation, close the finite-dimensional marked-word 
 ## Application pilot after closeout
 
 Run only the portable certificate-engine pilot first. Compare all-to-root, greedy and min-cost coefficient transport on small new algebraic rewrite systems and one already verified GA ledger subset. Check exact semantic preservation, cost, certificate bytes, verifier runtime and mutation rejection. A failed generalization is a valid result. Keep actual model and quantum applications separate from the literal marked-group theorem.
+
+
+## Latest continuation
+
+The second SOSIdentity attempt (49473851700) failed on a scalar inner-product identity and an unnecessary tactic combinator. Commit 9f8d29ca705e0bf3d7cf1d71adbb7c45fda76a37 adds explicit inner_smul_right and replaces the combinator; qualification 49476716958 is pending at this receipt. Concrete roster run 49473536273 passed source regeneration, but the kernel qualification is still active at this receipt. Do not claim either gate has passed without checking its conclusion. GA12 concrete wrappers passed 86 gates; the final module timed out. The original GA02 theorem, GA09/10 concrete certificates, GA11 primitive bridge, GA12 general aggregate/residual and GA13 general term and grid semantics are verified. No new threshold is claimed.

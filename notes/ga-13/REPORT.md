@@ -24,3 +24,8 @@ SOSIdentity.lean develops the signed Laplacian, its energy and squared expansion
 GA12's concrete run 49399011165 passed all 43 wrapper modules and their 86 explicit axiom gates. The global Concrete.lean module was cancelled at the job time limit after all wrappers had finished. It produced no final theorem gate; the concrete global transport remains open. Use opaque/abstract composition and small shard summaries rather than normalizing the literal full ledger during elaboration.
 
 The source-bound GA09 and GA10 complete kernel results and GA11 and GA12 general semantic results remain intact. The exact constants and rational factor are unchanged. The final quantitative marked-group theorem remains a conventional proof with separately qualified components. See HANDOFF.md for the bounded continuation and APPLICATIONS.md for recommended research uses.
+
+
+## Latest continuation
+
+The second SOSIdentity attempt (49473851700) failed on a scalar inner-product identity and an unnecessary tactic combinator. Commit 9f8d29ca705e0bf3d7cf1d71adbb7c45fda76a37 adds explicit inner_smul_right and replaces the combinator; qualification 49476716958 is pending at this receipt. Concrete roster run 49473536273 passed source regeneration, but the kernel qualification is still active at this receipt. Do not claim either gate has passed without checking its conclusion. GA12 concrete wrappers passed 86 gates; the final module timed out. The original GA02 theorem, GA09/10 concrete certificates, GA11 primitive bridge, GA12 general aggregate/residual and GA13 general term and grid semantics are verified. No new threshold is claimed.
