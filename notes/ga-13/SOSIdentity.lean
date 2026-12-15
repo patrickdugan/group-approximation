@@ -90,6 +90,7 @@ theorem lap_energy (U : Nat → E ≃ₗᵢ[ℝ] E)
     simp only [inner_sub_left, inner_sub_right, inner_add_right,
       real_inner_self_eq_norm_sq, (U i).norm_map, inner_iso (U i).symm]
     rw [(real_inner_comm (U i x) x)]
+    simp only [LinearIsometryEquiv.symm_symm]
     ring
   simp_rw [hterm, Finset.sum_sub_distrib]
   norm_num [Finset.sum_const]
@@ -118,7 +119,10 @@ theorem lap_sq_expansion (U : Nat → E ≃ₗᵢ[ℝ] E)
   unfold lap
   simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
     RCLike.conj_to_real, real_inner_self_eq_norm_sq]
-  rw [real_inner_comm (S U x) x, hlin, ← hS]
+  have hlin' : inner ℝ (S U x) x =
+      ∑ i ∈ Finset.range 18, inner ℝ x (U i x) :=
+    (real_inner_comm _ _).trans hlin
+  simp only [hlin, hlin', ← hS]
   ring
 
 def termScalar (U : Nat → E ≃ₗᵢ[ℝ] E) (s : Array Word)
@@ -161,11 +165,13 @@ theorem canonical_term_scalar (U : Nat → E ≃ₗᵢ[ℝ] E)
       have h := Finset.mem_range.mp hk
       unfold termScalar term
       rw [if_pos h, reduced_product_eval U hInv]
-      change _ = _
+      change ((-5 * gramEntry g (k/241) (k%241) : Int) : ℝ) *
+        inner ℝ x ((eval U (s[k/241]?.getD [])).symm (eval U (s[k%241]?.getD []) x)) = _
       rw [← inner_inverse_product]
       push_cast
       ring
-    rw [he, nPairs, rectangular_sum _ 241 241 (by decide)]
+    rw [he, nPairs, rectangular_sum (fun i j => -5 * ((gramEntry g i j : ℝ) *
+      inner ℝ (eval U (s[i]?.getD []) x) (eval U (s[j]?.getD []) x))) 241 241 (by decide)]
     apply Finset.sum_congr rfl
     intro i hi
     rw [Finset.mul_sum]
@@ -204,14 +210,15 @@ theorem canonical_term_scalar (U : Nat → E ≃ₗᵢ[ℝ] E)
       have hp : 19+k-19 = k := by omega
       rw [hp, reduce_preserves U hInv]
       norm_num [denominator, eval_cons, eval_nil]
-    rw [he, rectangular_sum _ 18 18 (by decide), Finset.mul_sum]
+    rw [he, rectangular_sum (fun i j => (5000000000000 : ℝ) *
+      inner ℝ x (U i (U j x))) 18 18 (by decide), Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
     rw [Finset.mul_sum]
   have hEnergy : energy U x = 18*‖x‖^2 -
       ∑ i ∈ Finset.range 18, inner ℝ x (U i x) := by
     rw [← lap_energy U hInv]
-    simp [lap, S, inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq, inner_sum]
+    simp [lap, S, inner_sub_right, real_inner_self_eq_norm_sq, inner_sum]
   unfold nTerms
   rw [Finset.sum_range_add, Finset.sum_range_add, Finset.sum_range_add,
     hG, Finset.sum_range_one]
