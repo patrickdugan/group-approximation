@@ -2,7 +2,7 @@ name: GA-13 term allocation soundness
 on:
   push:
     branches: ['research/ga-13']
-    paths: ['notes/ga-13/TermAssembly.lean','.github/workflows/ga13-assembly.yml']
+    paths: ['notes/ga-13/*.lean','.github/workflows/ga13-assembly.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,11 +38,11 @@ jobs:
           cp notes/ga-10/{PathKernel,PathSoundness}.lean "$d/GA10/"
           cp notes/ga-11/{Primitive,FlowBridge}.lean "$d/GA11/"
           cp notes/ga-12/{Aggregate,Residual}.lean "$d/GA12/"
-          cp notes/ga-13/TermAssembly.lean "$d/GA13/"
+          cp notes/ga-13/{TermAssembly,RosterGrid,SOSIdentity}.lean "$d/GA13/"
           lake env bash -c 'set -euo pipefail
             cd "$RUNNER_TEMP/ga13"
             export LEAN_PATH="$PWD:$LEAN_PATH"
-            for f in GA07/Analytic.lean GA08/LedgerKernel.lean GA08/Semantic.lean GA09/GramKernel.lean GA09/GramSoundness.lean GA10/PathKernel.lean GA10/PathSoundness.lean GA10/Table.lean GA11/Data.lean GA11/Primitive.lean GA11/FlowBridge.lean GA12/Aggregate.lean GA12/Residual.lean GA13/TermAssembly.lean; do
+            for f in GA07/Analytic.lean GA08/LedgerKernel.lean GA08/Semantic.lean GA09/GramKernel.lean GA09/GramSoundness.lean GA10/PathKernel.lean GA10/PathSoundness.lean GA10/Table.lean GA11/Data.lean GA11/Primitive.lean GA11/FlowBridge.lean GA12/Aggregate.lean GA12/Residual.lean GA13/TermAssembly.lean GA13/RosterGrid.lean GA13/SOSIdentity.lean; do
               echo "CHECK $f"
               lean -DwarningAsError=true -o "$(dirname "$f")/$(basename "$f" .lean).olean" "$f"
             done
