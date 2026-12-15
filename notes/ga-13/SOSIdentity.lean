@@ -93,8 +93,7 @@ theorem lap_energy (U : Nat → E ≃ₗᵢ[ℝ] E)
     simp only [LinearIsometryEquiv.symm_symm]
     ring
   simp_rw [hterm, Finset.sum_sub_distrib]
-  norm_num [Finset.sum_const]
-  <;> ring
+  norm_num [Finset.sum_const]; ring
 
 /-- The signed quadratic target evaluated on literal words. -/
 theorem lap_sq_expansion (U : Nat → E ≃ₗᵢ[ℝ] E)
@@ -218,7 +217,7 @@ theorem canonical_term_scalar (U : Nat → E ≃ₗᵢ[ℝ] E)
   have hEnergy : energy U x = 18*‖x‖^2 -
       ∑ i ∈ Finset.range 18, inner ℝ x (U i x) := by
     rw [← lap_energy U hInv]
-    simp [lap, S, inner_sub_right, real_inner_self_eq_norm_sq, inner_sum]
+    simp [lap, S, inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq, inner_sum]
   unfold nTerms
   rw [Finset.sum_range_add, Finset.sum_range_add, Finset.sum_range_add,
     hG, Finset.sum_range_one]
