@@ -1,0 +1,88 @@
+name: GA-13 concrete roster permutation
+on:
+  push:
+    branches: ['research/ga-13']
+    paths: ['notes/ga-13/export_roster.py','notes/ga-13/inherited-ga09-export.json','.github/workflows/ga13-roster.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  roster:
+    if: github.repository == 'patrickdugan/group-approximation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ga09-generated
+          run-id: 49329380623
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ga13-prior
+      - name: Verify inherited hashes and generate concrete roster
+        run: |
+          set -euo pipefail
+          receipt="$(find "$RUNNER_TEMP/ga13-prior" -name ga09-export-receipt.json -print -quit)"
+          test -n "$receipt"
+          d="$(dirname "$receipt")"
+          python3 - "$d" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          m=json.loads(Path('notes/ga-08/gram-bound-export-receipt.json').read_text())
+          for f,h in m['files'].items():
+              assert hashlib.sha256((d/'GA08'/f).read_bytes()).hexdigest()==h, f
+          assert len(m['files'])==46
+          PY
+          python3 notes/ga-13/export_roster.py "$d" | tee "$RUNNER_TEMP/ga13-roster-export.log"
+          echo "GA13_DIR=$d" >> "$GITHUB_ENV"
+      - name: Install pinned elan and prepare original presentation
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh | sh -s -- -y
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake exe cache get
+          lake build GroupApproximation.Sofic.LiteralNonMFPresentation GroupApproximation.Meta.AxiomGuard
+      - name: Qualify semantic bridge and inherited Gram files
+        run: |
+          set -euo pipefail
+          d="$GA13_DIR"
+          node notes/ga-11/export_primitives.js . "$d"
+          mkdir -p "$d/GA07" "$d/GA12"
+          cp notes/ga-07/Analytic.lean "$d/GA07/"
+          cp notes/ga-08/Semantic.lean "$d/GA08/"
+          cp notes/ga-09/GramSoundness.lean "$d/GA09/"
+          cp notes/ga-10/{PathKernel,PathSoundness}.lean "$d/GA10/"
+          cp notes/ga-11/{Primitive,FlowBridge}.lean "$d/GA11/"
+          cp notes/ga-12/{Aggregate,Residual}.lean "$d/GA12/"
+          cp notes/ga-13/{TermAssembly,RosterGrid}.lean "$d/GA13/"
+          lake env bash -c 'set -euo pipefail
+            cd "$GA13_DIR"
+            export LEAN_PATH="$PWD:$LEAN_PATH"
+            for f in GA07/Analytic.lean GA08/LedgerKernel.lean GA08/Semantic.lean GA09/GramKernel.lean GA09/GramSoundness.lean GA10/PathKernel.lean GA10/PathSoundness.lean GA10/Table.lean GA11/Data.lean GA11/Primitive.lean GA11/FlowBridge.lean GA12/Aggregate.lean GA12/Residual.lean GA13/TermAssembly.lean GA13/RosterGrid.lean; do
+              lean -DwarningAsError=true -o "$(dirname "$f")/$(basename "$f" .lean).olean" "$f"
+            done'
+          lake env bash notes/ga-09/compile-gram.sh "$d" full
+      - name: Check concrete global roster
+        run: |
+          set -euo pipefail
+          lake env bash -c 'set -euo pipefail
+            cd "$GA13_DIR"
+            export LEAN_PATH="$PWD:$LEAN_PATH"
+            lean -DwarningAsError=true GA13/ConcreteRoster.lean
+            echo PASS_GA13_CONCRETE_ROSTER' 2>&1 | tee "$RUNNER_TEMP/ga13-roster-lean.log"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: ga13-roster
+          path: |
+            ${{ runner.temp }}/ga13-roster-export.log
+            ${{ runner.temp }}/ga13-roster-lean.log
+            ${{ runner.temp }}/ga13-prior/**/GA13/ConcreteRoster.lean
+            ${{ runner.temp }}/ga13-prior/**/ga13-roster-export.json
+          if-no-files-found: warn

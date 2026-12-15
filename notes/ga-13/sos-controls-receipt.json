@@ -1,0 +1,69 @@
+{
+  "status": "PASS_EXACT_SOS_AND_ROSTER_CONTROLS",
+  "factor_rows": 161,
+  "factor_columns": 241,
+  "terms": 58424,
+  "signed_permutation_trials": 8,
+  "roster_cells": 2494,
+  "roster_terms": 58424,
+  "negative_roster_controls": 1,
+  "results": [
+    {
+      "dimension": 2,
+      "energy": "2154",
+      "lapSq": "48164",
+      "rawInner": "23402792398222640",
+      "squareFactorEnergy": "43052641520355472"
+    },
+    {
+      "dimension": 3,
+      "energy": "2230",
+      "lapSq": "45480",
+      "rawInner": "-14292064492319140",
+      "squareFactorEnergy": "47892412898463828"
+    },
+    {
+      "dimension": 4,
+      "energy": "658",
+      "lapSq": "12806",
+      "rawInner": "149632923204190",
+      "squareFactorEnergy": "12644473415359162"
+    },
+    {
+      "dimension": 5,
+      "energy": "1460",
+      "lapSq": "30868",
+      "rawInner": "30938623819916610",
+      "squareFactorEnergy": "24388275236016678"
+    },
+    {
+      "dimension": 6,
+      "energy": "2288",
+      "lapSq": "39192",
+      "rawInner": "-21103364708396420",
+      "squareFactorEnergy": "42955072941679284"
+    },
+    {
+      "dimension": 7,
+      "energy": "1026",
+      "lapSq": "19634",
+      "rawInner": "-1386298834717360",
+      "squareFactorEnergy": "19706059766943472"
+    },
+    {
+      "dimension": 8,
+      "energy": "1684",
+      "lapSq": "32414",
+      "rawInner": "-9411620145520640",
+      "squareFactorEnergy": "33959524029104128"
+    },
+    {
+      "dimension": 9,
+      "energy": "2156",
+      "lapSq": "49218",
+      "rawInner": "39876146753040930",
+      "squareFactorEnergy": "40811570649391814"
+    }
+  ],
+  "scope": "Exact integer synthetic operator checks; not the concrete Lean theorem or an approximate-representation gap test."
+}
